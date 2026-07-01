@@ -1,0 +1,93 @@
+import Link from "next/link";
+import { localePath } from "@/lib/i18n";
+import type { Locale } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site-config";
+
+interface FooterProps {
+  locale: Locale;
+}
+
+export function Footer({ locale }: FooterProps) {
+  const isHi = locale === "hi";
+
+  return (
+    <footer className="relative z-10 border-t border-gold-500/10 bg-cosmic-950/90">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid gap-8 md:grid-cols-3">
+          <div>
+            <p className="font-display text-xl font-semibold text-gold-400">
+              {siteConfig.name}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-cream-muted">
+              {isHi
+                ? "विश्वसनीय वैदिक ज्योतिष परामर्श — व्यक्तिगत, निजी और पारंपरिक ज्ञान पर आधारित।"
+                : "Trusted Vedic astrology consultations — personal, private, and rooted in classical wisdom."}
+            </p>
+          </div>
+
+          <div>
+            <p className="mb-3 text-sm font-medium uppercase tracking-wider text-gold-500">
+              {isHi ? "लिंक" : "Links"}
+            </p>
+            <ul className="space-y-2 text-sm text-cream-muted">
+              <li>
+                <Link href={localePath(locale, "/about")} className="hover:text-gold-400">
+                  {isHi ? "परिचय" : "About"}
+                </Link>
+              </li>
+              <li>
+                <Link href={localePath(locale, "/consult")} className="hover:text-gold-400">
+                  {isHi ? "परामर्श" : "Consult"}
+                </Link>
+              </li>
+              <li>
+                <Link href={localePath(locale, "/contact")} className="hover:text-gold-400">
+                  {isHi ? "संपर्क" : "Contact"}
+                </Link>
+              </li>
+              <li>
+                <Link href={localePath(locale, "/privacy")} className="hover:text-gold-400">
+                  {isHi ? "गोपनीयता" : "Privacy Policy"}
+                </Link>
+              </li>
+              <li>
+                <Link href={localePath(locale, "/terms")} className="hover:text-gold-400">
+                  {isHi ? "नियम" : "Terms"}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="mb-3 text-sm font-medium uppercase tracking-wider text-gold-500">
+              {isHi ? "संपर्क" : "Contact"}
+            </p>
+            <ul className="space-y-2 text-sm text-cream-muted">
+              <li>
+                <a href={`tel:${siteConfig.phone}`} className="hover:text-gold-400">
+                  {siteConfig.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-gold-400">
+                  {siteConfig.email}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="divider-ornament mt-10 text-xs">
+          <span>✦</span>
+        </div>
+
+        <p className="mt-6 text-center text-xs text-cream-muted/70">
+          © {new Date().getFullYear()} {siteConfig.name}.{" "}
+          {isHi
+            ? "ज्योतिष मार्गदर्शन है, चिकित्सा या कानूनी सलाह नहीं।"
+            : "Astrology is guidance, not medical or legal advice."}
+        </p>
+      </div>
+    </footer>
+  );
+}

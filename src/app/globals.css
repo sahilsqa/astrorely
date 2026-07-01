@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cosmic-950: #070b14;
+  --color-cosmic-900: #0c1222;
+  --color-cosmic-800: #141c32;
+  --color-cosmic-700: #1e2a4a;
+  --color-gold-400: #d4a853;
+  --color-gold-500: #c4952f;
+  --color-gold-600: #a67c28;
+  --color-cream: #f5f0e6;
+  --color-cream-muted: #c9c0b0;
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-dm-sans);
+}
+
+.font-display {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cosmic-950);
+  color: var(--color-cream);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-gold-500) 40%, transparent);
+  color: var(--color-cream);
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.6;
+    filter: blur(40px);
+  }
+  50% {
+    opacity: 0.9;
+    filter: blur(50px);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--twinkle-duration, 3s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbit 120s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+.glass-panel {
+  background: color-mix(in srgb, var(--color-cosmic-800) 70%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--color-gold-500) 20%, transparent);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold-400) 0%,
+    #f0d78c 50%,
+    var(--color-gold-600) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-gold-500);
+}
+
+.divider-ornament::before,
+.divider-ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-gold-500) 50%, transparent),
+    transparent
+  );
+}
