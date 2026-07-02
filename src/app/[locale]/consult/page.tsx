@@ -44,7 +44,7 @@ export default async function ConsultPage({
   return (
     <div className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-4xl">
-        <h1 className="font-display text-4xl font-semibold sm:text-5xl">
+        <h1 className="font-display text-4xl font-semibold text-cream sm:text-5xl">
           {isHi ? "परामर्श बुक करें" : "Book a Consultation"}
         </h1>
         <p className="mt-4 text-lg text-cream-muted">
@@ -55,7 +55,7 @@ export default async function ConsultPage({
 
         {/* Schedule */}
         <section className="mt-12">
-          <h2 className="font-display text-2xl font-semibold text-gold-400">
+          <h2 className="font-display text-2xl font-semibold text-cream">
             {isHi ? "उपलब्ध समय (IST)" : "Available Hours (IST)"}
           </h2>
           <div className="glass-panel mt-6 overflow-x-auto rounded-xl">
@@ -82,7 +82,7 @@ export default async function ConsultPage({
 
         {/* Pricing */}
         <section className="mt-12">
-          <h2 className="font-display text-2xl font-semibold text-gold-400">
+          <h2 className="font-display text-2xl font-semibold text-cream">
             {isHi ? "शुल्क" : "Session Pricing"}
           </h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -104,7 +104,7 @@ export default async function ConsultPage({
 
         {/* Payment */}
         <section className="mt-12">
-          <h2 className="font-display text-2xl font-semibold text-gold-400">
+          <h2 className="font-display text-2xl font-semibold text-cream">
             {isHi ? "भुगतान" : "Payment"}
           </h2>
           <div className="glass-panel mt-6 space-y-4 rounded-xl p-6 text-sm leading-relaxed text-cream-muted">
@@ -128,7 +128,7 @@ export default async function ConsultPage({
 
         {/* Prepare */}
         <section className="mt-12">
-          <h2 className="font-display text-2xl font-semibold text-gold-400">
+          <h2 className="font-display text-2xl font-semibold text-cream">
             {isHi ? "सत्र से पहले तैयारी" : "What to Prepare"}
           </h2>
           <ul className="mt-6 space-y-3">

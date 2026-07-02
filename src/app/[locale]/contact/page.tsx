@@ -28,7 +28,7 @@ export default async function ContactPage({
   return (
     <div className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-4xl">
-        <h1 className="font-display text-4xl font-semibold sm:text-5xl">
+        <h1 className="font-display text-4xl font-semibold text-cream sm:text-5xl">
           {isHi ? "संपर्क करें" : "Get in Touch"}
         </h1>
         <p className="mt-4 text-lg text-cream-muted">
@@ -63,7 +63,7 @@ export default async function ContactPage({
           </div>
 
           <div className="glass-panel rounded-xl p-6 lg:col-span-3">
-            <h2 className="mb-6 font-display text-xl font-semibold">
+            <h2 className="mb-6 font-display text-xl font-semibold text-cream">
               {isHi ? "संपर्क फ़ॉर्म" : "Contact Form"}
             </h2>
             <ContactForm locale={locale} />
@@ -95,7 +95,7 @@ function ContactCard({
       {...props}
       className="glass-panel block rounded-xl p-5 transition-colors hover:border-gold-500/40"
     >
-      <p className="text-xs uppercase tracking-wider text-gold-500">{label}</p>
+      <p className="text-eyebrow">{label}</p>
       <p className="mt-1 font-medium text-cream">{value}</p>
     </a>
   );

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Logo } from "@/components/Logo";
 import { localePath, navLabels, switchLocalePath } from "@/lib/i18n";
 import type { Locale } from "@/lib/site-config";
 import { siteConfig } from "@/lib/site-config";
@@ -28,15 +29,22 @@ export function Header({ locale }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 border-b border-gold-500/10 bg-cosmic-950/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-        <Link href={localePath(locale)} className="group flex items-center gap-2">
-          <span className="text-2xl text-gold-400" aria-hidden>
-            ✦
-          </span>
-          <div>
-            <span className="font-display text-2xl font-semibold tracking-wide text-cream transition-colors group-hover:text-gold-400">
+        <Link
+          href={localePath(locale)}
+          className="group flex min-w-0 items-center gap-3 transition-opacity hover:opacity-90"
+        >
+          <Logo
+            size={72}
+            priority
+            className="h-14 w-14 shrink-0 sm:h-[72px] sm:w-[72px]"
+          />
+          <div className="min-w-0">
+            <span className="font-body text-xl font-bold leading-none tracking-wide text-cream transition-colors group-hover:text-gold-400 sm:text-2xl">
               {siteConfig.name}
             </span>
-            <span className="hidden text-xs tracking-wide text-cream-muted sm:block">
+            <span
+              className={`mt-1 block text-[10px] tracking-wide text-cream-muted sm:text-xs${locale === "en" ? " lowercase" : ""}`}
+            >
               {locale === "hi" ? siteConfig.taglineHi : siteConfig.tagline}
             </span>
           </div>

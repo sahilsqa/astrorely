@@ -2,6 +2,7 @@ export const siteConfig = {
   name: "Astrorely",
   tagline: "Astrology You Can Rely On",
   taglineHi: "ज्योतिष जिस पर भरोसा कर सकते हैं",
+  logo: "/astrorely-logo.jpg",
   domain: "astrorely.com",
   url: "https://astrorely.com",
   phone: "+919876543210",

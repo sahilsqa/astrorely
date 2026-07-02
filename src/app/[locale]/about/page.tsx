@@ -28,10 +28,10 @@ export default async function AboutPage({
   return (
     <div className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-4xl">
-        <p className="text-sm uppercase tracking-[0.2em] text-gold-500">
+        <p className="text-eyebrow">
           {isHi ? "आपके ज्योतिषी" : "Your Astrologer"}
         </p>
-        <h1 className="mt-2 font-display text-4xl font-semibold sm:text-5xl">
+        <h1 className="mt-2 font-display text-4xl font-semibold text-cream sm:text-5xl">
           {isHi ? astrologer.nameHi : astrologer.name}
         </h1>
 
@@ -63,7 +63,7 @@ export default async function AboutPage({
         </div>
 
         <div className="glass-panel mt-16 rounded-xl p-8">
-          <h2 className="font-display text-2xl font-semibold text-gold-400">
+          <h2 className="font-display text-2xl font-semibold text-cream">
             {isHi ? "विशेषज्ञता" : "Specializations"}
           </h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">

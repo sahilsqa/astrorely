@@ -8,6 +8,7 @@
   --color-gold-400: #d4a853;
   --color-gold-500: #c4952f;
   --color-gold-600: #a67c28;
+  --color-accent-green: #6ee7a0;
   --color-cream: #f5f0e6;
   --color-cream-muted: #c9c0b0;
   --font-display: var(--font-cormorant);
@@ -30,6 +31,25 @@ body {
   background: var(--color-cosmic-950);
   color: var(--color-cream);
   font-family: var(--font-body), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-cream);
+}
+
+.text-eyebrow {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-500);
+}
+
+.text-subheading {
+  color: var(--color-accent-green);
 }
 
 ::selection {

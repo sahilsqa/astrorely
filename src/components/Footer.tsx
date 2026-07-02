@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 import { localePath } from "@/lib/i18n";
 import type { Locale } from "@/lib/site-config";
 import { siteConfig } from "@/lib/site-config";
@@ -15,16 +16,19 @@ export function Footer({ locale }: FooterProps) {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
-            <p className="font-display text-xl font-semibold text-gold-400">
-              {siteConfig.name}
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-cream-muted">
+            <div className="flex items-center gap-3">
+              <Logo size={64} className="h-16 w-16 shrink-0" />
+              <span className="font-display text-xl font-semibold text-cream">
+                {siteConfig.name}
+              </span>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-cream-muted">
               {isHi ? siteConfig.taglineHi : siteConfig.tagline}
             </p>
           </div>
 
           <div>
-            <p className="mb-3 text-sm font-medium uppercase tracking-wider text-gold-500">
+            <p className="text-eyebrow mb-3">
               {isHi ? "लिंक" : "Links"}
             </p>
             <ul className="space-y-2 text-sm text-cream-muted">
@@ -62,7 +66,7 @@ export function Footer({ locale }: FooterProps) {
           </div>
 
           <div>
-            <p className="mb-3 text-sm font-medium uppercase tracking-wider text-gold-500">
+            <p className="text-eyebrow mb-3">
               {isHi ? "संपर्क" : "Contact"}
             </p>
             <ul className="space-y-2 text-sm text-cream-muted">

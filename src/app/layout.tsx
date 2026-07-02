@@ -30,6 +30,11 @@ export const metadata: Metadata = {
     siteName: "Astrorely",
     locale: "en_IN",
     type: "website",
+    images: [{ url: "/astrorely-logo.jpg", width: 1024, height: 1024, alt: "Astrorely logo" }],
+  },
+  icons: {
+    icon: "/astrorely-logo.jpg",
+    apple: "/astrorely-logo.jpg",
   },
 };
 

@@ -43,13 +43,13 @@ export default async function HomePage({
       <section className="relative overflow-hidden px-4 pb-20 pt-16 sm:px-6 sm:pt-24">
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
           <div>
-            <p className="mb-4 text-sm uppercase tracking-[0.2em] text-gold-500">
+            <p className="text-eyebrow mb-4">
               {isHi ? "वैदिक ज्योतिष · Jyotish Shastra" : "Vedic Astrology · Jyotish Shastra"}
             </p>
-            <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
+            <h1 className="font-display text-4xl font-semibold leading-tight text-cream sm:text-5xl lg:text-6xl">
               {isHi ? (
                 <>
-                  <span className="gold-gradient-text">ज्योतिष</span> जिस पर
+                  ज्योतिष जिस पर
                   <br />
                   भरोसा कर सकते हैं
                 </>
@@ -57,7 +57,7 @@ export default async function HomePage({
                 <>
                   Astrology you
                   <br />
-                  <span className="gold-gradient-text">can rely on</span>
+                  can rely on
                 </>
               )}
             </h1>
@@ -87,7 +87,7 @@ export default async function HomePage({
                   className="h-full w-full object-cover"
                 />
               </div>
-              <p className="font-display text-2xl font-semibold text-gold-400">
+              <p className="font-display text-2xl font-semibold text-cream">
                 {isHi ? astrologer.nameHi : astrologer.name}
               </p>
               <p className="mt-1 text-sm text-cream-muted">
@@ -109,7 +109,7 @@ export default async function HomePage({
           <div className="divider-ornament mb-4 text-sm uppercase tracking-widest">
             <span>{isHi ? "ज्योतिष कैसे काम करता है" : "The Science of Jyotish"}</span>
           </div>
-          <h2 className="font-display text-3xl font-semibold sm:text-4xl">
+          <h2 className="font-display text-3xl font-semibold text-cream sm:text-4xl">
             {isHi ? astrologyExplainer.titleHi : astrologyExplainer.titleEn}
           </h2>
           <p className="mt-4 max-w-3xl text-cream-muted leading-relaxed">
@@ -138,7 +138,7 @@ export default async function HomePage({
       <section className="px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-display text-3xl font-semibold">
+            <h2 className="font-display text-3xl font-semibold text-cream">
               {isHi ? "हमारी सेवाएँ" : "Our Services"}
             </h2>
             <Link
@@ -155,10 +155,10 @@ export default async function HomePage({
                 className="glass-panel group rounded-xl p-6 transition-colors hover:border-gold-500/40"
               >
                 <ServiceIcon type={cat.icon} />
-                <h3 className="mt-4 font-display text-xl font-medium">
+                <h3 className="mt-4 font-display text-xl font-medium text-cream">
                   {isHi ? cat.titleHi : cat.titleEn}
                 </h3>
-                <p className="mt-1 text-sm text-gold-500/80">
+                <p className="text-subheading mt-1 text-sm">
                   {isHi ? cat.subtitleHi : cat.subtitleEn}
                 </p>
                 <ul className="mt-4 space-y-2">
@@ -181,7 +181,7 @@ export default async function HomePage({
       {/* Schedule preview */}
       <section className="px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-6xl">
-          <h2 className="font-display text-3xl font-semibold">
+          <h2 className="font-display text-3xl font-semibold text-cream">
             {isHi ? "उपलब्ध समय" : "Consultation Hours"}
           </h2>
           <p className="mt-2 text-cream-muted">
@@ -219,7 +219,7 @@ export default async function HomePage({
       {/* How it works */}
       <section className="px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-6xl">
-          <h2 className="font-display text-3xl font-semibold">
+          <h2 className="font-display text-3xl font-semibold text-cream">
             {isHi ? "कैसे शुरू करें" : "How It Works"}
           </h2>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
@@ -228,7 +228,7 @@ export default async function HomePage({
                 <span className="font-display text-5xl font-bold text-gold-500/20">
                   {step.step}
                 </span>
-                <h3 className="mt-2 font-display text-xl font-medium">
+                <h3 className="mt-2 font-display text-xl font-medium text-cream">
                   {isHi ? step.titleHi : step.titleEn}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-cream-muted">
@@ -243,7 +243,7 @@ export default async function HomePage({
       {/* CTA */}
       <section className="px-4 py-20 sm:px-6">
         <div className="glass-panel mx-auto max-w-4xl rounded-2xl p-10 text-center">
-          <h2 className="font-display text-3xl font-semibold">
+          <h2 className="font-display text-3xl font-semibold text-cream">
             {isHi ? "अपना परामर्श बुक करें" : "Book Your Consultation"}
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-cream-muted">
@@ -264,6 +264,7 @@ export default async function HomePage({
 function ServiceIcon({ type }: { type: string }) {
   const symbols: Record<string, string> = {
     career: "♄",
+    alignment: "♃",
     marriage: "♀",
     healing: "☽",
     diagnostic: "☿",
