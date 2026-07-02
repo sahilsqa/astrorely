@@ -19,9 +19,7 @@ export function Footer({ locale }: FooterProps) {
               {siteConfig.name}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-cream-muted">
-              {isHi
-                ? "विश्वसनीय वैदिक ज्योतिष परामर्श — व्यक्तिगत, निजी और पारंपरिक ज्ञान पर आधारित।"
-                : "Trusted Vedic astrology consultations — personal, private, and rooted in classical wisdom."}
+              {isHi ? siteConfig.taglineHi : siteConfig.tagline}
             </p>
           </div>
 
@@ -33,6 +31,11 @@ export function Footer({ locale }: FooterProps) {
               <li>
                 <Link href={localePath(locale, "/about")} className="hover:text-gold-400">
                   {isHi ? "परिचय" : "About"}
+                </Link>
+              </li>
+              <li>
+                <Link href={localePath(locale, "/services")} className="hover:text-gold-400">
+                  {isHi ? "सेवाएँ" : "Services"}
                 </Link>
               </li>
               <li>

@@ -17,6 +17,7 @@ export function Header({ locale }: HeaderProps) {
   const links = [
     { href: localePath(locale), label: labels.home },
     { href: localePath(locale, "/about"), label: labels.about },
+    { href: localePath(locale, "/services"), label: labels.services },
     { href: localePath(locale, "/consult"), label: labels.consult },
     { href: localePath(locale, "/contact"), label: labels.contact },
   ];
@@ -31,9 +32,14 @@ export function Header({ locale }: HeaderProps) {
           <span className="text-2xl text-gold-400" aria-hidden>
             ✦
           </span>
-          <span className="font-display text-2xl font-semibold tracking-wide text-cream transition-colors group-hover:text-gold-400">
-            {siteConfig.name}
-          </span>
+          <div>
+            <span className="font-display text-2xl font-semibold tracking-wide text-cream transition-colors group-hover:text-gold-400">
+              {siteConfig.name}
+            </span>
+            <span className="hidden text-xs tracking-wide text-cream-muted sm:block">
+              {locale === "hi" ? siteConfig.taglineHi : siteConfig.tagline}
+            </span>
+          </div>
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">

@@ -25,6 +25,14 @@ export const schedule = [
     typesEn: "—",
     typesHi: "—",
   },
+  {
+    daysEn: "Daily (SOS)",
+    daysHi: "प्रतिदिन (SOS)",
+    hoursEn: "10:00 PM – 2:00 AM",
+    hoursHi: "10:00 PM – 2:00 AM",
+    typesEn: "Virtual · Night-Owl Mental Healing",
+    typesHi: "वर्चुअल · Night-Owl मानसिक सहायता",
+  },
 ];
 
 export const pricing = [
@@ -44,34 +52,170 @@ export const pricing = [
   },
 ];
 
-export const services = [
+export const serviceCategories = [
   {
-    icon: "career",
-    titleEn: "Career & Business",
-    titleHi: "करियर और व्यापार",
-    descEn: "Timing for job changes, promotions, and business ventures based on your dasha and transits.",
-    descHi: "दशा और गोचर के आधार पर नौकरी, पदोन्नति और व्यापार के शुभ समय।",
-  },
-  {
+    id: "soulbound",
     icon: "marriage",
-    titleEn: "Marriage & Kundli",
-    titleHi: "विवाह और कुंडली",
-    descEn: "Compatibility analysis, marriage timing, and relationship guidance through Vedic principles.",
-    descHi: "अष्टकूट मिलान, विवाह का समय और संबंधों पर वैदिक मार्गदर्शन।",
+    titleEn: "SoulBound & Little Stars",
+    titleHi: "SoulBound & Little Stars",
+    subtitleEn: "Marriage & Children Advisory",
+    subtitleHi: "विवाह और संतान परामर्श",
+    items: [
+      {
+        nameEn: "SoulBound Matchmaking",
+        nameHi: "SoulBound Matchmaking",
+        descEn: "Advanced compatibility and mental tuning analysis.",
+        descHi: "उन्नत मिलान और मानसिक सामंजस्य विश्लेषण।",
+      },
+      {
+        nameEn: "Marriage Path Diagnostic",
+        nameHi: "Marriage Path Diagnostic",
+        descEn: "Identifying planetary factors causing delays or friction.",
+        descHi: "विवाह में देरी या कष्ट के ग्रह कारणों की पहचान।",
+      },
+      {
+        nameEn: "Tie-The-Knot Counselling",
+        nameHi: "Tie-The-Knot Counselling",
+        descEn: "Chart diagnostics combined with relationship counselling.",
+        descHi: "कुंडली विश्लेषण के साथ संबंध परामर्श।",
+      },
+      {
+        nameEn: "Cradle & Conception Analysis",
+        nameHi: "Cradle & Conception Analysis",
+        descEn: "Family planning timing and constellation-based naming.",
+        descHi: "परिवार नियोजन का शुभ समय और नक्षत्र-आधारित नामकरण।",
+      },
+      {
+        nameEn: "Child Profile & Guidance",
+        nameHi: "Child Profile & Guidance",
+        descEn: "Pediatric chart mapping for natural strengths and growth.",
+        descHi: "बच्चों की कुंडली से प्राकृतिक गुण और विकास मार्गदर्शन।",
+      },
+    ],
   },
   {
-    icon: "health",
-    titleEn: "Health & Wellbeing",
-    titleHi: "स्वास्थ्य और कल्याण",
-    descEn: "Planetary influences on vitality and practical remedial measures from classical texts.",
-    descHi: "ग्रहों का स्वास्थ्य पर प्रभाव और शास्त्रोक्त उपाय।",
+    id: "destiny",
+    icon: "career",
+    titleEn: "Destiny Navigator",
+    titleHi: "Destiny Navigator",
+    subtitleEn: "Career & Business Astrology",
+    subtitleHi: "करियर और व्यापार ज्योतिष",
+    items: [
+      {
+        nameEn: "Pathfinder Consultation",
+        nameHi: "Pathfinder Consultation",
+        descEn: "10th House analysis for Job vs. Business selection.",
+        descHi: "10वें भाव विश्लेषण — नौकरी या व्यापार का चुनाव।",
+      },
+      {
+        nameEn: "Rise & Ascend Blueprint",
+        nameHi: "Rise & Ascend Blueprint",
+        descEn: "Identifying optimal windows for job switches and promotions.",
+        descHi: "नौकरी बदलाव और पदोन्नति के शुभ समय की पहचान।",
+      },
+      {
+        nameEn: "Cosmic Wealth Strategy",
+        nameHi: "Cosmic Wealth Strategy",
+        descEn: "Financial cycle mapping and business investment timing.",
+        descHi: "वित्तीय चक्र मानचित्रण और व्यापारिक निवेश का समय।",
+      },
+    ],
   },
   {
-    icon: "general",
-    titleEn: "Life Guidance",
-    titleHi: "जीवन मार्गदर्शन",
-    descEn: "General horoscope reading covering finance, family, education, and spiritual direction.",
-    descHi: "धन, परिवार, शिक्षा और आध्यात्मिक दिशा सहित समग्र ज्योतिष परामर्श।",
+    id: "core5",
+    icon: "diagnostic",
+    titleEn: "Astrological Counselling Core-5",
+    titleHi: "Astrological Counselling Core-5",
+    subtitleEn: "Diagnostic Solutions",
+    subtitleHi: "निदान और समाधान",
+    items: [
+      {
+        nameEn: "Mind Shield",
+        nameHi: "Mind Shield",
+        descEn: "Tracing the roots of overthinking and anxiety via Moon and Rahu-Ketu analysis.",
+        descHi: "चंद्रमा और राहु-केतु विश्लेषण से अधिक सोच और चिंता के मूल कारण।",
+      },
+      {
+        nameEn: "Money Magnet",
+        nameHi: "Money Magnet",
+        descEn: "Diagnosing wealth stagnation and structuring debt-relief paths.",
+        descHi: "धन रुकावट का निदान और ऋण-मुक्ति का मार्ग।",
+      },
+      {
+        nameEn: "Karma Correction",
+        nameHi: "Karma Correction",
+        descEn: "Evaluating heavy Saturn cycles or ancestral blocks causing chronic delays.",
+        descHi: "शनि दशा या पितृ दोष जैसे कारणों से लंबी देरी का मूल्यांकन।",
+      },
+      {
+        nameEn: "Ghar-Aura",
+        nameHi: "Ghar-Aura",
+        descEn: "Property acquisition timelines and non-destructive Astro-Vastu diagnostics.",
+        descHi: "संपत्ति अधिग्रहण का समय और गैर-विनाशकारी Astro-Vastu निदान।",
+      },
+      {
+        nameEn: "Vitality Booster",
+        nameHi: "Vitality Booster",
+        descEn: "Tracing systemic energy blocks to complement standard medical treatments.",
+        descHi: "ऊर्जा अवरोधों की पहचान — चिकित्सा उपचार के पूरक मार्गदर्शन।",
+      },
+    ],
+  },
+  {
+    id: "mental",
+    icon: "healing",
+    titleEn: "Mental Healing & Strength Sessions",
+    titleHi: "Mental Healing & Strength Sessions",
+    subtitleEn: "Wellness & Emotional Support",
+    subtitleHi: "कल्याण और भावनात्मक सहायता",
+    items: [
+      {
+        nameEn: "Personal Healing & Stress Management",
+        nameHi: "Personal Healing & Stress Management",
+        descEn: "Private, 1-on-1 standalone wellness counselling.",
+        descHi: "निजी, एक-से-एक स्वास्थ्य और तनाव प्रबंधन परामर्श।",
+      },
+      {
+        nameEn: "Emotional Wellness & Move-On Support",
+        nameHi: "Emotional Wellness & Move-On Support",
+        descEn: "Guidance for breakups, divorce, or personal grief.",
+        descHi: "ब्रेकअप, तलाक या व्यक्तिगत शोक में भावनात्मक मार्गदर्शन।",
+      },
+      {
+        nameEn: 'Night-Owl "SOS" Support',
+        nameHi: 'Night-Owl "SOS" Support',
+        descEn: "Dedicated late-night virtual slots (10 PM – 2 AM) for acute anxiety.",
+        descHi: "तीव्र चिंता के लिए रात 10 बजे – 2 बजे तक विशेष वर्चुअल स्लॉट।",
+      },
+    ],
+  },
+  {
+    id: "gemstone",
+    icon: "gemstone",
+    titleEn: "AstroRely Certified Gemstone Advisory",
+    titleHi: "AstroRely Certified Gemstone Advisory",
+    subtitleEn: "Chart-Specific Remedies",
+    subtitleHi: "कुंडली-विशिष्ट उपाय",
+    items: [
+      {
+        nameEn: "Chart-Specific Gemstone Recommendation",
+        nameHi: "Chart-Specific Gemstone Recommendation",
+        descEn: "Identifying the exact stone, weight, and metal needed.",
+        descHi: "सही रत्न, वजन और धातु की सटीक पहचान।",
+      },
+      {
+        nameEn: "100% Certified Gemstones",
+        nameHi: "100% Certified Gemstones",
+        descEn: "Sourcing premium, lab-certified stones with verification cards.",
+        descHi: "प्रीमियम, प्रयोगशाला-प्रमाणित रत्न और सत्यापन कार्ड।",
+      },
+      {
+        nameEn: "Aura Crystals & Rudraksha Selection",
+        nameHi: "Aura Crystals & Rudraksha Selection",
+        descEn: "Expert selection of wearable crystals and authentic Rudrakshas.",
+        descHi: "पहनने योग्य क्रिस्टल और प्रामाणिक रुद्राक्ष का विशेषज्ञ चयन।",
+      },
+    ],
   },
 ];
 
@@ -130,17 +274,19 @@ export const astrologyExplainer = {
 
 export const topicOptions: Record<Locale, { value: string; label: string }[]> = {
   en: [
-    { value: "career", label: "Career" },
-    { value: "love", label: "Love / Marriage" },
-    { value: "health", label: "Health" },
-    { value: "general", label: "General" },
+    { value: "soulbound", label: "SoulBound & Little Stars (Marriage & Children)" },
+    { value: "destiny", label: "Destiny Navigator (Career & Business)" },
+    { value: "core5", label: "Core-5 Diagnostic Counselling" },
+    { value: "mental", label: "Mental Healing & Strength" },
+    { value: "gemstone", label: "Certified Gemstone Advisory" },
     { value: "other", label: "Other" },
   ],
   hi: [
-    { value: "career", label: "करियर" },
-    { value: "love", label: "प्रेम / विवाह" },
-    { value: "health", label: "स्वास्थ्य" },
-    { value: "general", label: "सामान्य" },
+    { value: "soulbound", label: "SoulBound & Little Stars (विवाह और संतान)" },
+    { value: "destiny", label: "Destiny Navigator (करियर और व्यापार)" },
+    { value: "core5", label: "Core-5 निदान परामर्श" },
+    { value: "mental", label: "Mental Healing & Strength" },
+    { value: "gemstone", label: "Certified Gemstone Advisory" },
     { value: "other", label: "अन्य" },
   ],
 };

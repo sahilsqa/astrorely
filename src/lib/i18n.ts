@@ -2,17 +2,19 @@ import type { Locale } from "./site-config";
 
 export const navLabels: Record<
   Locale,
-  { home: string; about: string; consult: string; contact: string }
+  { home: string; about: string; services: string; consult: string; contact: string }
 > = {
   en: {
     home: "Home",
     about: "About",
+    services: "Services",
     consult: "Consult",
     contact: "Contact",
   },
   hi: {
     home: "होम",
     about: "परिचय",
+    services: "सेवाएँ",
     consult: "परामर्श",
     contact: "संपर्क",
   },

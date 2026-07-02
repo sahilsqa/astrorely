@@ -18,15 +18,15 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Astrorely — Trusted Vedic Astrology Consultations",
+    default: "Astrorely — Astrology You Can Rely On",
     template: "%s | Astrorely",
   },
   description:
-    "Personal Vedic astrology consultations by phone and WhatsApp. Book a session with Pt. Vikram Sharma for career, marriage, health, and life guidance.",
+    "Astrology you can rely on. Personal Vedic consultations by phone and WhatsApp for career, marriage, health, and life guidance.",
   metadataBase: new URL("https://astrorely.com"),
   openGraph: {
-    title: "Astrorely — Trusted Vedic Astrology Consultations",
-    description: "Personal Vedic astrology consultations you can rely on.",
+    title: "Astrorely — Astrology You Can Rely On",
+    description: "Astrology you can rely on.",
     siteName: "Astrorely",
     locale: "en_IN",
     type: "website",

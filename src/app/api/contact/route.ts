@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site-config";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, phone, email, birthDate, birthTime, birthPlace, topic, callbackTime, message, locale, website } = body;
+    const { name, phone, email, topic, callbackTime, message, locale, website } = body;
 
     if (website) {
       return NextResponse.json({ ok: true });
@@ -20,9 +20,6 @@ New consultation inquiry from Astrorely.com
 Name: ${name}
 Phone: ${phone}
 Email: ${email || "—"}
-Birth Date: ${birthDate || "—"}
-Birth Time: ${birthTime || "—"}
-Birth Place: ${birthPlace || "—"}
 Topic: ${topic}
 Preferred Callback: ${callbackTime || "—"}
 Locale: ${locale || "en"}

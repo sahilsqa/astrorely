@@ -7,7 +7,7 @@ import {
   astrologyExplainer,
   howItWorks,
   schedule,
-  services,
+  serviceCategories,
 } from "@/lib/content";
 import { localePath } from "@/lib/i18n";
 import { siteConfig, type Locale } from "@/lib/site-config";
@@ -20,12 +20,10 @@ export async function generateMetadata({
   const { locale } = await params;
   const isHi = locale === "hi";
   return {
-    title: isHi
-      ? "विश्वसनीय वैदिक ज्योतिष परामर्श"
-      : "Trusted Vedic Astrology Consultations",
+    title: isHi ? siteConfig.taglineHi : siteConfig.tagline,
     description: isHi
       ? "फ़ोन और WhatsApp पर व्यक्तिगत वैदिक ज्योतिष परामर्श।"
-      : "Personal Vedic astrology consultations by phone and WhatsApp.",
+      : "Astrology you can rely on. Personal Vedic consultations by phone and WhatsApp.",
   };
 }
 
@@ -51,15 +49,14 @@ export default async function HomePage({
             <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
               {isHi ? (
                 <>
-                  <span className="gold-gradient-text">विश्वसनीय</span> वैदिक
+                  <span className="gold-gradient-text">ज्योतिष</span> जिस पर
                   <br />
-                  ज्योतिष परामर्श
+                  भरोसा कर सकते हैं
                 </>
               ) : (
                 <>
-                  Personal astrology
+                  Astrology you
                   <br />
-                  consultations you{" "}
                   <span className="gold-gradient-text">can rely on</span>
                 </>
               )}
@@ -140,22 +137,41 @@ export default async function HomePage({
       {/* Services */}
       <section className="px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-6xl">
-          <h2 className="font-display text-3xl font-semibold">
-            {isHi ? "परामर्श के क्षेत्र" : "Areas of Consultation"}
-          </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2">
-            {services.map((svc) => (
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-display text-3xl font-semibold">
+              {isHi ? "हमारी सेवाएँ" : "Our Services"}
+            </h2>
+            <Link
+              href={localePath(locale, "/services")}
+              className="text-sm text-gold-400 hover:underline"
+            >
+              {isHi ? "सभी सेवाएँ देखें →" : "View all services →"}
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            {serviceCategories.map((cat) => (
               <div
-                key={svc.icon}
+                key={cat.id}
                 className="glass-panel group rounded-xl p-6 transition-colors hover:border-gold-500/40"
               >
-                <ServiceIcon type={svc.icon} />
+                <ServiceIcon type={cat.icon} />
                 <h3 className="mt-4 font-display text-xl font-medium">
-                  {isHi ? svc.titleHi : svc.titleEn}
+                  {isHi ? cat.titleHi : cat.titleEn}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-cream-muted">
-                  {isHi ? svc.descHi : svc.descEn}
+                <p className="mt-1 text-sm text-gold-500/80">
+                  {isHi ? cat.subtitleHi : cat.subtitleEn}
                 </p>
+                <ul className="mt-4 space-y-2">
+                  {cat.items.map((item) => (
+                    <li
+                      key={item.nameEn}
+                      className="flex items-start gap-2 text-sm text-cream-muted"
+                    >
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold-500/60" />
+                      {isHi ? item.nameHi : item.nameEn}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
@@ -249,6 +265,9 @@ function ServiceIcon({ type }: { type: string }) {
   const symbols: Record<string, string> = {
     career: "♄",
     marriage: "♀",
+    healing: "☽",
+    diagnostic: "☿",
+    gemstone: "◆",
     health: "☽",
     general: "☉",
   };

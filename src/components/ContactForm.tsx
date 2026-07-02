@@ -14,9 +14,6 @@ const labels: Record<
     name: string;
     phone: string;
     email: string;
-    birthDate: string;
-    birthTime: string;
-    birthPlace: string;
     topic: string;
     callback: string;
     message: string;
@@ -24,7 +21,6 @@ const labels: Record<
     sending: string;
     success: string;
     error: string;
-    birthTimeHint: string;
     selectTopic: string;
   }
 > = {
@@ -32,9 +28,6 @@ const labels: Record<
     name: "Full Name",
     phone: "Phone Number",
     email: "Email (optional)",
-    birthDate: "Birth Date (optional)",
-    birthTime: "Birth Time (optional)",
-    birthPlace: "Birth Place (optional)",
     topic: "Topic",
     callback: "Preferred Callback Time (optional)",
     message: "Your Question",
@@ -42,16 +35,12 @@ const labels: Record<
     sending: "Sending…",
     success: "Thank you! We'll reply within 24 hours.",
     error: "Something went wrong. Please call or WhatsApp us directly.",
-    birthTimeHint: "Approximate is fine if unknown",
     selectTopic: "Select a topic",
   },
   hi: {
     name: "पूरा नाम",
     phone: "फ़ोन नंबर",
     email: "ईमेल (वैकल्पिक)",
-    birthDate: "जन्म तिथि (वैकल्पिक)",
-    birthTime: "जन्म समय (वैकल्पिक)",
-    birthPlace: "जन्म स्थान (वैकल्पिक)",
     topic: "विषय",
     callback: "पसंदीदा कॉल-back समय (वैकल्पिक)",
     message: "आपका प्रश्न",
@@ -59,7 +48,6 @@ const labels: Record<
     sending: "भेजा जा रहा है…",
     success: "धन्यवाद! 24 घंटे के भीतर उत्तर मिलेगा।",
     error: "कुछ गलत हुआ। कृपया सीधे कॉल या WhatsApp करें।",
-    birthTimeHint: "अज्ञात हो तो अनुमानित समय लिखें",
     selectTopic: "विषय चुनें",
   },
 };
@@ -123,18 +111,6 @@ export function ContactForm({ locale }: ContactFormProps) {
       <Field label={t.email}>
         <input name="email" type="email" className={inputClass} />
       </Field>
-
-      <div className="grid gap-5 sm:grid-cols-3">
-        <Field label={t.birthDate}>
-          <input name="birthDate" type="date" className={inputClass} />
-        </Field>
-        <Field label={t.birthTime} hint={t.birthTimeHint}>
-          <input name="birthTime" type="time" className={inputClass} />
-        </Field>
-        <Field label={t.birthPlace}>
-          <input name="birthPlace" className={inputClass} placeholder="City, State" />
-        </Field>
-      </div>
 
       <Field label={t.topic} required>
         <select name="topic" required defaultValue="" className={inputClass}>
