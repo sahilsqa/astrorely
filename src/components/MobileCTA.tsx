@@ -14,7 +14,7 @@ export function MobileCTA({ locale }: MobileCTAProps) {
   );
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-gold-500/20 bg-cosmic-900/95 backdrop-blur-lg md:hidden">
+    <div className="theme-surface fixed bottom-0 left-0 right-0 z-50 border-t backdrop-blur-lg md:hidden">
       <div className="grid grid-cols-3 divide-x divide-gold-500/10">
         <a
           href={`tel:${siteConfig.phone}`}

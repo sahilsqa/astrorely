@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { localePath, navLabels, switchLocalePath } from "@/lib/i18n";
 import type { Locale } from "@/lib/site-config";
 import { siteConfig } from "@/lib/site-config";
@@ -19,6 +20,7 @@ export function Header({ locale }: HeaderProps) {
     { href: localePath(locale), label: labels.home },
     { href: localePath(locale, "/about"), label: labels.about },
     { href: localePath(locale, "/services"), label: labels.services },
+    { href: localePath(locale, "/tarot"), label: labels.tarot },
     { href: localePath(locale, "/consult"), label: labels.consult },
     { href: localePath(locale, "/contact"), label: labels.contact },
   ];
@@ -27,7 +29,7 @@ export function Header({ locale }: HeaderProps) {
   const switchPath = switchLocalePath(locale, pathname);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gold-500/10 bg-cosmic-950/80 backdrop-blur-xl">
+    <header className="theme-surface sticky top-0 z-50 border-b backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <Link
           href={localePath(locale)}
@@ -60,6 +62,7 @@ export function Header({ locale }: HeaderProps) {
               {link.label}
             </Link>
           ))}
+          <ThemeToggle locale={locale} />
           <Link
             href={switchPath}
             className="rounded-full border border-gold-500/30 px-3 py-1 text-xs font-medium text-gold-400 transition-colors hover:border-gold-400 hover:bg-gold-500/10"
@@ -69,6 +72,7 @@ export function Header({ locale }: HeaderProps) {
         </nav>
 
         <div className="flex items-center gap-3 md:hidden">
+          <ThemeToggle locale={locale} />
           <Link
             href={switchPath}
             className="rounded-full border border-gold-500/30 px-2.5 py-1 text-xs text-gold-400"

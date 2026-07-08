@@ -5,11 +5,8 @@ export function CosmicBackground() {
   return (
     <>
       <div
-        className="pointer-events-none fixed inset-0 z-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, #1e2a4a 0%, #0c1222 40%, #070b14 100%)",
-        }}
+        className="pointer-events-none fixed inset-0 z-0 transition-[background] duration-300"
+        style={{ background: "var(--theme-bg-gradient)" }}
         aria-hidden
       />
       <StarfieldBackground />

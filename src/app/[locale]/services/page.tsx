@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
+import { CalendlyButton } from "@/components/CalendlyButton";
+import { PaymentSection } from "@/components/PaymentSection";
 import { Button } from "@/components/Button";
-import { serviceCategories } from "@/lib/content";
+import { formatInr } from "@/lib/format";
+import {
+  getServiceCategoriesWithServices,
+  getSiteSettingsWithFallback,
+} from "@/lib/config";
 import { localePath } from "@/lib/i18n";
 import type { Locale } from "@/lib/site-config";
 
@@ -14,8 +20,8 @@ export async function generateMetadata({
     title: locale === "hi" ? "सेवाएँ" : "Services",
     description:
       locale === "hi"
-        ? "SoulBound, Destiny Navigator, Core-5, Mental Healing और Gemstone Advisory — AstroRely की पूरी सेवा सूची।"
-        : "Full AstroRely service catalog — SoulBound, Destiny Navigator, Core-5, Mental Healing, and Gemstone Advisory.",
+        ? "SoulBound, Destiny Navigator, Career Alignment, Mental Healing और Gemstone Advisory — AstroRely की पूरी सेवा सूची।"
+        : "Full AstroRely service catalog — SoulBound, Destiny Navigator, Career Alignment, Mental Healing, and Gemstone Advisory.",
   };
 }
 
@@ -28,6 +34,20 @@ export default async function ServicesPage({
   const locale = loc as Locale;
   const isHi = locale === "hi";
 
+  const [categories, settings] = await Promise.all([
+    getServiceCategoriesWithServices(),
+    getSiteSettingsWithFallback(),
+  ]);
+
+  const paymentServices = categories.flatMap((category) =>
+    category.services.map((service) => ({
+      id: service.id,
+      nameEn: service.nameEn,
+      nameHi: service.nameHi,
+      priceInr: service.priceInr,
+    }))
+  );
+
   return (
     <div className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-4xl">
@@ -39,12 +59,12 @@ export default async function ServicesPage({
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-cream-muted">
           {isHi
-            ? "विवाह से करियर, निदान से मानसिक उपचार और प्रमाणित रत्न — हर सेवा आपकी कुंडली और जीवन की स्थिति के अनुसार तैयार की जाती है।"
-            : "From marriage and career to diagnostics, mental healing, and certified gemstones — every service is tailored to your chart and life context."}
+            ? "हर सेवा के लिए Calendly पर बुक करें या UPI से भुगतान करें।"
+            : "Book any service on Calendly or pay via UPI."}
         </p>
 
         <div className="mt-16 space-y-16">
-          {serviceCategories.map((cat, index) => (
+          {categories.map((cat, index) => (
             <section key={cat.id} id={cat.id}>
               <div className="flex items-baseline gap-4">
                 <span className="font-display text-3xl font-bold text-gold-500/25">
@@ -61,14 +81,28 @@ export default async function ServicesPage({
               </div>
 
               <div className="mt-8 space-y-4">
-                {cat.items.map((item) => (
-                  <div key={item.nameEn} className="glass-panel rounded-xl p-5">
-                    <h3 className="font-display text-lg font-medium text-cream">
-                      {isHi ? item.nameHi : item.nameEn}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-cream-muted">
-                      {isHi ? item.descHi : item.descEn}
-                    </p>
+                {cat.services.map((item) => (
+                  <div key={item.id} className="glass-panel rounded-xl p-5">
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-display text-lg font-medium text-cream">
+                          {isHi ? item.nameHi : item.nameEn}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-cream-muted">
+                          {isHi ? item.descHi : item.descEn}
+                        </p>
+                      </div>
+                      <div className="flex shrink-0 flex-col items-end gap-3">
+                        <p className="font-display text-xl font-semibold text-gold-400">
+                          {formatInr(item.priceInr)}
+                        </p>
+                        <CalendlyButton
+                          url={settings.defaultCalendlyUrl}
+                          label={isHi ? "बुक करें" : "Book"}
+                          variant="secondary"
+                        />
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -78,19 +112,25 @@ export default async function ServicesPage({
 
         <div className="glass-panel mt-20 rounded-2xl p-8 text-center">
           <h2 className="font-display text-2xl font-semibold text-cream">
-            {isHi ? "कौन सी सेवा आपके लिए है?" : "Not sure which service fits?"}
+            {isHi ? "भुगतान या बुकिंग" : "Payment or booking"}
           </h2>
           <p className="mx-auto mt-3 max-w-md text-sm text-cream-muted">
             {isHi
-              ? "संपर्क फ़ॉर्म में अपना विषय चुनें या सीधे कॉल/WhatsApp करें — हम सही परामर्श की सिफारिश करेंगे।"
-              : "Pick a topic in the contact form or call/WhatsApp us — we'll recommend the right consultation."}
+              ? "Calendly पर बुक करें, UPI QR से भुगतान करें, या सेवा चुनकर WhatsApp पर संपर्क करें।"
+              : "Book on Calendly, pay via UPI QR, or select a service and reach us on WhatsApp."}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <Button href={localePath(locale, "/contact")}>
-              {isHi ? "संपर्क करें" : "Get in touch"}
-            </Button>
-            <Button href={localePath(locale, "/consult")} variant="ghost">
-              {isHi ? "बुकिंग विवरण →" : "Booking details →"}
+            <CalendlyButton
+              url={settings.defaultCalendlyUrl}
+              label={isHi ? "Calendly पर बुक करें" : "Book on Calendly"}
+            />
+            <PaymentSection
+              locale={locale}
+              services={paymentServices}
+              upiQrUrl={settings.upiQrUrl}
+            />
+            <Button href={localePath(locale, "/contact")} variant="ghost">
+              {isHi ? "WhatsApp पर पूछें" : "Ask on WhatsApp"}
             </Button>
           </div>
         </div>

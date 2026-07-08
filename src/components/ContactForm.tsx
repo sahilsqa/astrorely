@@ -1,11 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { topicOptions } from "@/lib/content";
 import type { Locale } from "@/lib/site-config";
+
+export interface ServiceOption {
+  id: string;
+  label: string;
+}
 
 interface ContactFormProps {
   locale: Locale;
+  services: ServiceOption[];
 }
 
 const labels: Record<
@@ -13,48 +18,40 @@ const labels: Record<
   {
     name: string;
     phone: string;
-    email: string;
-    topic: string;
-    callback: string;
-    message: string;
+    service: string;
     submit: string;
     sending: string;
     success: string;
     error: string;
-    selectTopic: string;
+    selectService: string;
   }
 > = {
   en: {
     name: "Full Name",
-    phone: "Phone Number",
-    email: "Email (optional)",
-    topic: "Topic",
-    callback: "Preferred Callback Time (optional)",
-    message: "Your Question",
-    submit: "Send Message",
-    sending: "Sending…",
-    success: "Thank you! We'll reply within 24 hours.",
-    error: "Something went wrong. Please call or WhatsApp us directly.",
-    selectTopic: "Select a topic",
+    phone: "WhatsApp Number",
+    service: "Service",
+    submit: "Continue on WhatsApp",
+    sending: "Submitting…",
+    success: "Opening WhatsApp… If it didn't open, use the button below.",
+    error: "Something went wrong. Please WhatsApp us directly.",
+    selectService: "Select a service",
   },
   hi: {
     name: "पूरा नाम",
-    phone: "फ़ोन नंबर",
-    email: "ईमेल (वैकल्पिक)",
-    topic: "विषय",
-    callback: "पसंदीदा कॉल-back समय (वैकल्पिक)",
-    message: "आपका प्रश्न",
-    submit: "संदेश भेजें",
+    phone: "WhatsApp नंबर",
+    service: "सेवा",
+    submit: "WhatsApp पर जारी रखें",
     sending: "भेजा जा रहा है…",
-    success: "धन्यवाद! 24 घंटे के भीतर उत्तर मिलेगा।",
-    error: "कुछ गलत हुआ। कृपया सीधे कॉल या WhatsApp करें।",
-    selectTopic: "विषय चुनें",
+    success: "WhatsApp खोला जा रहा है… यदि न खुले, तो नीचे बटन दबाएँ।",
+    error: "कुछ गलत हुआ। कृपया सीधे WhatsApp करें।",
+    selectService: "सेवा चुनें",
   },
 };
 
-export function ContactForm({ locale }: ContactFormProps) {
+export function ContactForm({ locale, services }: ContactFormProps) {
   const t = labels[locale];
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -77,16 +74,23 @@ export function ContactForm({ locale }: ContactFormProps) {
         body: JSON.stringify({ ...payload, locale }),
       });
 
+      const result = await res.json();
       if (!res.ok) throw new Error("Failed");
+
+      setWhatsappUrl(result.whatsappUrl);
       setStatus("success");
       form.reset();
+
+      if (result.whatsappUrl) {
+        window.open(result.whatsappUrl, "_blank", "noopener,noreferrer");
+      }
     } catch {
       setStatus("error");
     }
   }
 
   const inputClass =
-    "w-full rounded-lg border border-gold-500/20 bg-cosmic-900/60 px-4 py-3 text-sm text-cream placeholder:text-cream-muted/50 outline-none transition-colors focus:border-gold-500/50 focus:ring-1 focus:ring-gold-500/30";
+    "form-input w-full rounded-lg border border-gold-500/20 px-4 py-3 text-sm text-cream placeholder:text-cream-muted/50 outline-none transition-colors focus:border-gold-500/50 focus:ring-1 focus:ring-gold-500/30";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
@@ -99,57 +103,44 @@ export function ContactForm({ locale }: ContactFormProps) {
         aria-hidden
       />
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field label={t.name} required>
-          <input name="name" required className={inputClass} />
-        </Field>
-        <Field label={t.phone} required>
-          <input name="phone" type="tel" required className={inputClass} />
-        </Field>
-      </div>
-
-      <Field label={t.email}>
-        <input name="email" type="email" className={inputClass} />
+      <Field label={t.name} required>
+        <input name="name" required className={inputClass} />
       </Field>
 
-      <Field label={t.topic} required>
-        <select name="topic" required defaultValue="" className={inputClass}>
+      <Field label={t.phone} required>
+        <input name="phone" type="tel" required className={inputClass} />
+      </Field>
+
+      <Field label={t.service} required>
+        <select name="serviceId" required defaultValue="" className={inputClass}>
           <option value="" disabled>
-            {t.selectTopic}
+            {t.selectService}
           </option>
-          {topicOptions[locale].map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
+          {services.map((service) => (
+            <option key={service.id} value={service.id}>
+              {service.label}
             </option>
           ))}
         </select>
       </Field>
 
-      <Field label={t.callback}>
-        <input name="callbackTime" className={inputClass} />
-      </Field>
-
-      <Field label={t.message} required>
-        <textarea
-          name="message"
-          required
-          rows={4}
-          className={`${inputClass} resize-y`}
-        />
-      </Field>
-
       <button
         type="submit"
-        disabled={status === "loading" || status === "success"}
-        className="w-full rounded-full bg-gradient-to-r from-gold-600 to-gold-500 py-3.5 text-sm font-semibold text-cosmic-950 transition-all hover:brightness-110 disabled:opacity-60 sm:w-auto sm:px-10"
+        disabled={status === "loading"}
+        className="w-full rounded-full bg-gradient-to-r from-gold-600 to-gold-500 py-3.5 text-sm font-semibold text-on-gold transition-all hover:brightness-110 disabled:opacity-60 sm:w-auto sm:px-10"
       >
         {status === "loading" ? t.sending : t.submit}
       </button>
 
       {status === "success" && (
-        <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
-          {t.success}
-        </p>
+        <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300">
+          <p>{t.success}</p>
+          {whatsappUrl && (
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block underline">
+              {locale === "hi" ? "WhatsApp खोलें" : "Open WhatsApp"}
+            </a>
+          )}
+        </div>
       )}
       {status === "error" && (
         <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
@@ -163,12 +154,10 @@ export function ContactForm({ locale }: ContactFormProps) {
 function Field({
   label,
   required,
-  hint,
   children,
 }: {
   label: string;
   required?: boolean;
-  hint?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -177,7 +166,6 @@ function Field({
         {label}
         {required && <span className="text-gold-500"> *</span>}
       </span>
-      {hint && <span className="block text-xs text-cream-muted/60">{hint}</span>}
       {children}
     </label>
   );

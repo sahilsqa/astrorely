@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
-import { CallButton, WhatsAppButton } from "@/components/Button";
-import { pricing, schedule } from "@/lib/content";
-import { localePath } from "@/lib/i18n";
-import { siteConfig, type Locale } from "@/lib/site-config";
 import Link from "next/link";
+import { BookingActions } from "@/components/BookingActions";
+import { PaymentSection } from "@/components/PaymentSection";
+import { schedule } from "@/lib/content";
+import {
+  getAllServicesForSelect,
+  getSiteSettingsWithFallback,
+} from "@/lib/config";
+import { formatInr } from "@/lib/format";
+import { localePath } from "@/lib/i18n";
+import type { Locale } from "@/lib/site-config";
 
 export async function generateMetadata({
   params,
@@ -25,21 +31,39 @@ export default async function ConsultPage({
   const locale = loc as Locale;
   const isHi = locale === "hi";
 
+  const [settings, services] = await Promise.all([
+    getSiteSettingsWithFallback(),
+    getAllServicesForSelect(),
+  ]);
+
+  const paymentServices = services.map((service) => ({
+    id: service.id,
+    nameEn: service.nameEn,
+    nameHi: service.nameHi,
+    priceInr: service.priceInr,
+  }));
+
+  const whatsappMessage = isHi
+    ? "नमस्ते, मैं Astrorely पर परामर्श बुक करना चाहता/चाहती हूँ।"
+    : "Hi, I'd like to book a consultation on Astrorely.";
+
   const prepareItems = isHi
     ? [
         "पूरा नाम",
         "जन्म तिथि (दिन/महीना/वर्ष)",
         "जन्म समय (यदि अज्ञात हो तो अनुमानित)",
         "जन्म स्थान (शहर, राज्य)",
-        "परामर्श का विषय या प्रश्न",
+        "परामर्श की सेवा",
       ]
     : [
         "Full name",
         "Date of birth (day/month/year)",
         "Time of birth (approximate if unknown)",
         "Place of birth (city, state)",
-        "Topic or question for consultation",
+        "Service for consultation",
       ];
+
+  const pricePreview = services.slice(0, 4);
 
   return (
     <div className="px-4 py-16 sm:px-6 sm:py-24">
@@ -49,11 +73,10 @@ export default async function ConsultPage({
         </h1>
         <p className="mt-4 text-lg text-cream-muted">
           {isHi
-            ? "फ़ोन या WhatsApp पर निजी, एक-से-एक वैदिक ज्योतिष परामर्श।"
-            : "Private, one-on-one Vedic astrology sessions via phone or WhatsApp."}
+            ? "Calendly पर सीधे स्लॉट बुक करें। सत्र Google Meet पर होते हैं।"
+            : "Book your slot directly on Calendly. Sessions are held on Google Meet."}
         </p>
 
-        {/* Schedule */}
         <section className="mt-12">
           <h2 className="font-display text-2xl font-semibold text-cream">
             {isHi ? "उपलब्ध समय (IST)" : "Available Hours (IST)"}
@@ -80,29 +103,29 @@ export default async function ConsultPage({
           </div>
         </section>
 
-        {/* Pricing */}
         <section className="mt-12">
           <h2 className="font-display text-2xl font-semibold text-cream">
-            {isHi ? "शुल्क" : "Session Pricing"}
+            {isHi ? "सेवा शुल्क" : "Service Pricing"}
           </h2>
+          <p className="mt-2 text-sm text-cream-muted">
+            {isHi
+              ? "शुल्क सेवा के अनुसार अलग हो सकता है।"
+              : "Pricing varies by service."}
+          </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {pricing.map((plan, i) => (
-              <div key={i} className="glass-panel rounded-xl p-6">
+            {pricePreview.map((service) => (
+              <div key={service.id} className="glass-panel rounded-xl p-6">
                 <p className="font-display text-3xl font-semibold text-gold-400">
-                  {plan.price}
+                  {formatInr(service.priceInr)}
                 </p>
                 <p className="mt-1 font-medium">
-                  {isHi ? plan.durationHi : plan.durationEn}
-                </p>
-                <p className="mt-2 text-sm text-cream-muted">
-                  {isHi ? plan.descHi : plan.descEn}
+                  {isHi ? service.nameHi : service.nameEn}
                 </p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Payment */}
         <section className="mt-12">
           <h2 className="font-display text-2xl font-semibold text-cream">
             {isHi ? "भुगतान" : "Payment"}
@@ -110,23 +133,17 @@ export default async function ConsultPage({
           <div className="glass-panel mt-6 space-y-4 rounded-xl p-6 text-sm leading-relaxed text-cream-muted">
             <p>
               {isHi
-                ? "भुगतान ऑफ़लाइन होता है — UPI, बैंक ट्रांसfer, या नकद। बुकिंग की पुष्टि के बाद भुगतान विवरण (UPI ID) WhatsApp, कॉल, या ईमेल पर साझा किया जाएगा।"
-                : "Payment is handled offline — via UPI, bank transfer, or cash. Payment details (UPI ID) are shared privately after your booking is confirmed, via WhatsApp, phone, or email."}
+                ? "सेवा चुनें और UPI QR कोड से भुगतान करें। एक QR सभी सेवाओं के लिए — राशि सेवा के अनुसार बदलती है।"
+                : "Select your service and pay via UPI QR code. One QR for all services — the amount changes based on the service selected."}
             </p>
-            <p>
-              {isHi
-                ? "बुकिंग पुष्टि के बाद, सत्र से पहले भुगतान की अपेक्षा है।"
-                : "Payment is expected before the session, once your booking slot is confirmed."}
-            </p>
-            <p className="text-gold-500/80">
-              {isHi
-                ? "कोई ऑनलाइन पेमेंट गेटवे नहीं — सीधा और पारदर्शी प्रक्रिया।"
-                : "No online payment gateway — a direct and transparent process."}
-            </p>
+            <PaymentSection
+              locale={locale}
+              services={paymentServices}
+              upiQrUrl={settings.upiQrUrl}
+            />
           </div>
         </section>
 
-        {/* Prepare */}
         <section className="mt-12">
           <h2 className="font-display text-2xl font-semibold text-cream">
             {isHi ? "सत्र से पहले तैयारी" : "What to Prepare"}
@@ -141,22 +158,25 @@ export default async function ConsultPage({
           </ul>
         </section>
 
-        {/* CTA */}
         <section className="mt-16 text-center">
           <p className="text-cream-muted">
             {isHi
-              ? `${siteConfig.responseTimeHours} घंटे के भीतर उत्तर।`
-              : `We respond within ${siteConfig.responseTimeHours} hours.`}
+              ? `${settings.responseTimeHours} घंटे के भीतर उत्तर।`
+              : `We respond within ${settings.responseTimeHours} hours.`}
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <CallButton locale={locale} />
-            <WhatsAppButton locale={locale} />
+          <div className="mt-6">
+            <BookingActions
+              locale={locale}
+              calendlyUrl={settings.defaultCalendlyUrl}
+              whatsapp={settings.whatsapp}
+              whatsappMessage={whatsappMessage}
+            />
           </div>
           <Link
             href={localePath(locale, "/contact")}
             className="mt-4 inline-block text-sm text-gold-400 hover:underline"
           >
-            {isHi ? "या संपर्क फ़ॉर्म भरें →" : "Or fill the contact form →"}
+            {isHi ? "या सेवा चुनकर WhatsApp पर संपर्क करें →" : "Or select a service on WhatsApp via the contact form →"}
           </Link>
         </section>
       </div>

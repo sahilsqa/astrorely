@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model SiteSettings {
+  id                 String   @id @default("default")
+  phone              String
+  phoneDisplay       String
+  whatsapp           String
+  email              String
+  defaultCalendlyUrl String
+  upiQrUrl           String
+  taglineEn          String
+  taglineHi          String
+  responseTimeHours  Int      @default(24)
+  updatedAt          DateTime @updatedAt
+}
+
+model ServiceCategory {
+  id         String    @id
+  icon       String
+  titleEn    String
+  titleHi    String
+  subtitleEn String
+  subtitleHi String
+  sortOrder  Int       @default(0)
+  services   Service[]
+}
+
+model Service {
+  id         String          @id @default(cuid())
+  slug       String          @unique
+  categoryId String
+  category   ServiceCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  nameEn     String
+  nameHi     String
+  descEn     String
+  descHi     String
+  priceInr   Int
+  sortOrder  Int             @default(0)
+  active     Boolean         @default(true)
+  inquiries  Inquiry[]
+}
+
+model Astrologer {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  nameEn      String
+  nameHi      String
+  titleEn     String
+  titleHi     String
+  photo       String
+  calendlyUrl String
+  isTarot     Boolean @default(false)
+  sortOrder   Int     @default(0)
+  active      Boolean @default(true)
+}
+
+model Inquiry {
+  id          String   @id @default(cuid())
+  name        String
+  phone       String
+  serviceId   String?
+  service     Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  serviceName String
+  locale      String
+  createdAt   DateTime @default(now())
+}

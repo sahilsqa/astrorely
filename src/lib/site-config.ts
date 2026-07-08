@@ -10,8 +10,8 @@ export const siteConfig = {
   whatsapp: "919876543210",
   email: "contact@astrorely.com",
   astrologer: {
-    name: "Pt. Vikram Sharma",
-    nameHi: "पं. विक्रम शर्मा",
+    name: "Astro Naveen",
+    nameHi: "एस्ट्रो नवीन",
     title: "Vedic Astrologer",
     titleHi: "वैदिक ज्योतिषी",
     experienceYears: 18,

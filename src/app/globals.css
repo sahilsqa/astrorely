@@ -1,18 +1,63 @@
 @import "tailwindcss";
 
 @theme {
+  /* Light theme defaults */
+  --color-cosmic-950: #faf8f4;
+  --color-cosmic-900: #f5f0e8;
+  --color-cosmic-800: #ebe4d6;
+  --color-cosmic-700: #d9cfbd;
+  --color-gold-400: #d4a853;
+  --color-gold-500: #c4952f;
+  --color-gold-600: #a67c28;
+  --color-accent-green: #2d6a4f;
+  --color-cream: #1a1520;
+  --color-cream-muted: #5c5348;
+  --color-on-gold: #1a1520;
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-dm-sans);
+}
+
+html[data-theme="dark"] {
   --color-cosmic-950: #070b14;
   --color-cosmic-900: #0c1222;
   --color-cosmic-800: #141c32;
   --color-cosmic-700: #1e2a4a;
-  --color-gold-400: #d4a853;
-  --color-gold-500: #c4952f;
-  --color-gold-600: #a67c28;
   --color-accent-green: #6ee7a0;
   --color-cream: #f5f0e6;
   --color-cream-muted: #c9c0b0;
-  --font-display: var(--font-cormorant);
-  --font-body: var(--font-dm-sans);
+}
+
+:root,
+html[data-theme="light"] {
+  --theme-bg-gradient: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    #e8dcc8 0%,
+    #f5f0e8 45%,
+    #faf8f4 100%
+  );
+  --theme-glass-bg: rgba(255, 255, 255, 0.78);
+  --theme-glass-border: rgba(196, 149, 47, 0.22);
+  --theme-bg-surface: rgba(250, 248, 244, 0.88);
+  --theme-border-subtle: rgba(196, 149, 47, 0.1);
+  --theme-star-color: 164, 120, 36;
+  --theme-star-opacity: 0.35;
+  --theme-orb-opacity: 0.45;
+}
+
+html[data-theme="dark"] {
+  --theme-bg-gradient: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    #1e2a4a 0%,
+    #0c1222 40%,
+    #070b14 100%
+  );
+  --theme-glass-bg: color-mix(in srgb, #141c32 70%, transparent);
+  --theme-glass-border: rgba(196, 149, 47, 0.2);
+  --theme-bg-surface: rgba(7, 11, 20, 0.88);
+  --theme-border-subtle: rgba(196, 149, 47, 0.1);
+  --theme-star-color: 245, 240, 230;
+  --theme-star-opacity: 1;
+  --theme-orb-opacity: 1;
 }
 
 .font-display {
@@ -31,6 +76,9 @@ body {
   background: var(--color-cosmic-950);
   color: var(--color-cream);
   font-family: var(--font-body), system-ui, sans-serif;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 h1,
@@ -116,9 +164,12 @@ h4 {
 }
 
 .glass-panel {
-  background: color-mix(in srgb, var(--color-cosmic-800) 70%, transparent);
+  background: var(--theme-glass-bg);
   backdrop-filter: blur(16px);
-  border: 1px solid color-mix(in srgb, var(--color-gold-500) 20%, transparent);
+  border: 1px solid var(--theme-glass-border);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .gold-gradient-text {
@@ -151,4 +202,18 @@ h4 {
     color-mix(in srgb, var(--color-gold-500) 50%, transparent),
     transparent
   );
+}
+
+.theme-surface {
+  background: var(--theme-bg-surface);
+  border-color: var(--theme-border-subtle);
+}
+
+.celestial-orbs {
+  opacity: var(--theme-orb-opacity);
+  transition: opacity 0.25s ease;
+}
+
+.form-input {
+  background: color-mix(in srgb, var(--color-cosmic-900) 60%, transparent);
 }

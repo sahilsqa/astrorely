@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useTheme } from "@/components/ThemeProvider";
 
 interface Star {
   x: number;
@@ -13,6 +14,7 @@ interface Star {
 
 export function StarfieldBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { theme } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -24,6 +26,13 @@ export function StarfieldBackground() {
     let animationId: number;
     let stars: Star[] = [];
 
+    const styles = getComputedStyle(document.documentElement);
+    const starRgb =
+      styles.getPropertyValue("--theme-star-color").trim() || "164, 120, 36";
+    const starOpacityScale = Number(
+      styles.getPropertyValue("--theme-star-opacity").trim() || "1"
+    );
+
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio, 2);
       canvas.width = window.innerWidth * dpr;
@@ -32,7 +41,8 @@ export function StarfieldBackground() {
       canvas.style.height = `${window.innerHeight}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.floor((window.innerWidth * window.innerHeight) / 8000);
+      const density = theme === "light" ? 12000 : 8000;
+      const count = Math.floor((window.innerWidth * window.innerHeight) / density);
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
@@ -48,11 +58,10 @@ export function StarfieldBackground() {
 
       for (const star of stars) {
         const twinkle =
-          0.5 +
-          0.5 * Math.sin(time * star.twinkleSpeed + star.twinkleOffset);
+          0.5 + 0.5 * Math.sin(time * star.twinkleSpeed + star.twinkleOffset);
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(245, 240, 230, ${star.opacity * twinkle})`;
+        ctx.fillStyle = `rgba(${starRgb}, ${star.opacity * twinkle * starOpacityScale})`;
         ctx.fill();
       }
 
@@ -67,7 +76,7 @@ export function StarfieldBackground() {
       cancelAnimationFrame(animationId);
       window.removeEventListener("resize", resize);
     };
-  }, []);
+  }, [theme]);
 
   return (
     <canvas

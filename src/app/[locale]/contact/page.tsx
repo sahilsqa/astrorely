@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
-import { siteConfig, type Locale } from "@/lib/site-config";
+import { getAllServicesForSelect, getSiteSettingsWithFallback } from "@/lib/config";
+import type { Locale } from "@/lib/site-config";
 
 export async function generateMetadata({
   params,
@@ -21,9 +22,20 @@ export default async function ContactPage({
   const { locale: loc } = await params;
   const locale = loc as Locale;
   const isHi = locale === "hi";
+
+  const [settings, services] = await Promise.all([
+    getSiteSettingsWithFallback(),
+    getAllServicesForSelect(),
+  ]);
+
   const waMessage = encodeURIComponent(
-    "Hi, I'd like to book an astrology consultation on Astrorely."
+    "Hi, I'd like to inquire about a service on Astrorely."
   );
+
+  const serviceOptions = services.map((service) => ({
+    id: service.id,
+    label: isHi ? service.nameHi : service.nameEn,
+  }));
 
   return (
     <div className="px-4 py-16 sm:px-6 sm:py-24">
@@ -33,40 +45,40 @@ export default async function ContactPage({
         </h1>
         <p className="mt-4 text-lg text-cream-muted">
           {isHi
-            ? "कॉल करें, WhatsApp करें, या नीचे फ़ॉर्म भरें। हम जल्द उत्तर देंगे।"
-            : "Call, WhatsApp, or fill the form below. We'll get back to you soon."}
+            ? "अपना नाम, WhatsApp नंबर और सेवा चुनें — हम आपको WhatsApp पर जोड़ देंगे।"
+            : "Share your name, WhatsApp number, and service — we'll connect with you on WhatsApp."}
         </p>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-5">
           <div className="space-y-6 lg:col-span-2">
             <ContactCard
               label={isHi ? "फ़ोन" : "Phone"}
-              value={siteConfig.phoneDisplay}
-              href={`tel:${siteConfig.phone}`}
+              value={settings.phoneDisplay}
+              href={`tel:${settings.phone}`}
             />
             <ContactCard
               label="WhatsApp"
-              value={siteConfig.phoneDisplay}
-              href={`https://wa.me/${siteConfig.whatsapp}?text=${waMessage}`}
+              value={settings.phoneDisplay}
+              href={`https://wa.me/${settings.whatsapp}?text=${waMessage}`}
               external
             />
             <ContactCard
               label={isHi ? "ईमेल" : "Email"}
-              value={siteConfig.email}
-              href={`mailto:${siteConfig.email}`}
+              value={settings.email}
+              href={`mailto:${settings.email}`}
             />
             <p className="text-sm text-cream-muted/70">
               {isHi
-                ? `संपर्क फ़ॉर्म का उत्तर ${siteConfig.responseTimeHours} घंटे के भीतर।`
-                : `Contact form replies within ${siteConfig.responseTimeHours} hours.`}
+                ? `फ़ॉर्म सबमिट करने के बाद WhatsApp खुलेगा। ईमेल बैकअप के रूप में भेजा जाता है।`
+                : `WhatsApp opens after you submit the form. Email is sent as a backup.`}
             </p>
           </div>
 
           <div className="glass-panel rounded-xl p-6 lg:col-span-3">
             <h2 className="mb-6 font-display text-xl font-semibold text-cream">
-              {isHi ? "संपर्क फ़ॉर्म" : "Contact Form"}
+              {isHi ? "सेवा चुनें" : "Select a Service"}
             </h2>
-            <ContactForm locale={locale} />
+            <ContactForm locale={locale} services={serviceOptions} />
           </div>
         </div>
       </div>

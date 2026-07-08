@@ -1,6 +1,6 @@
 export function CelestialOrbs() {
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
+    <div className="celestial-orbs pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
       <div className="animate-pulse-glow absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-indigo-900/30" />
       <div
         className="animate-pulse-glow absolute -right-24 bottom-1/4 h-80 w-80 rounded-full bg-amber-900/20"
@@ -50,7 +50,7 @@ export function CelestialOrbs() {
             </radialGradient>
           </defs>
           <circle cx="28" cy="28" r="22" fill="url(#moonGrad)" />
-          <circle cx="36" cy="22" r="20" fill="#0c1222" />
+          <circle cx="36" cy="22" r="20" fill="var(--color-cosmic-900)" />
           <circle cx="22" cy="32" r="3" fill="#cbd5e1" fillOpacity="0.3" />
           <circle cx="18" cy="24" r="2" fill="#cbd5e1" fillOpacity="0.2" />
         </svg>

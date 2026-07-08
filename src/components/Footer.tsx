@@ -12,7 +12,7 @@ export function Footer({ locale }: FooterProps) {
   const isHi = locale === "hi";
 
   return (
-    <footer className="relative z-10 border-t border-gold-500/10 bg-cosmic-950/90">
+    <footer className="theme-surface relative z-10 border-t">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 md:grid-cols-3">
           <div>

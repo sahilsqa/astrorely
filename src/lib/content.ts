@@ -208,24 +208,24 @@ export const serviceCategories = [
 export const howItWorks = [
   {
     step: 1,
-    titleEn: "Reach out",
-    titleHi: "संपर्क करें",
-    descEn: "Call, WhatsApp, or fill the contact form with your question and birth details (date, time, place).",
-    descHi: "कॉल, WhatsApp या संपर्क फ़ॉर्म भरें — अपना प्रश्न और जन्म विवरण (तिथि, समय, स्थान) साझा करें।",
+    titleEn: "Choose a service",
+    titleHi: "सेवा चुनें",
+    descEn: "Browse our services or tarot readers, then book on Calendly or select a service in the contact form.",
+    descHi: "सेवाएँ या टैरो रीडर देखें, फिर Calendly पर बुक करें या संपर्क फ़ॉर्म में सेवा चुनें।",
   },
   {
     step: 2,
     titleEn: "Confirm your slot",
     titleHi: "समय तय करें",
-    descEn: "We confirm a consultation time during our available hours (IST). You'll receive a reply within 24 hours.",
-    descHi: "उपलब्ध समय (IST) में परामर्श का स्लॉट तय होगा। 24 घंटे के भीतर उत्तर मिलेगा।",
+    descEn: "Calendly confirms your session instantly. Google Meet link is shared for the consultation.",
+    descHi: "Calendly से सत्र तुरंत कन्फर्म होता है। Google Meet लिंक साझा किया जाता है।",
   },
   {
     step: 3,
-    titleEn: "Consult & pay offline",
-    titleHi: "परामर्श और भुगतान",
-    descEn: "Join via phone or WhatsApp. Payment details (UPI) are shared privately after booking is confirmed.",
-    descHi: "फ़ोन या WhatsApp पर परामर्श। बुकिंग पुष्टि के बाद भुगतान विवरण (UPI) साझा किया जाएगा।",
+    titleEn: "Pay via UPI QR",
+    titleHi: "UPI QR से भुगतान",
+    descEn: "Select your service to see the amount and scan the UPI QR code to pay.",
+    descHi: "सेवा चुनें, राशि देखें और UPI QR स्कैन करके भुगतान करें।",
   },
 ];
 
@@ -279,13 +279,13 @@ export const topicOptions: Record<Locale, { value: string; label: string }[]> = 
 
 export const aboutBio: Record<Locale, string[]> = {
   en: [
-    "I am Pt. Vikram Sharma, a Vedic astrologer with over 18 years of practice in Jyotish Shastra. My readings draw from classical Parashari principles — examining your birth chart, dasha periods, and planetary transits to offer clear, practical guidance.",
+    "I am Astro Naveen, lead astrologer at Astrorely, with deep practice in Jyotish Shastra. My readings draw from classical Parashari principles — examining your birth chart, dasha periods, and planetary transits to offer clear, practical guidance.",
     "I believe astrology is a lamp on the path, not a cage. Every consultation is private, thoughtful, and focused on helping you make informed decisions about career, relationships, health, and life's important transitions.",
-    "Consultations are available in English and Hindi via phone or WhatsApp, during scheduled hours (IST).",
+    "Consultations are available in English and Hindi via Calendly, phone, or WhatsApp during scheduled hours (IST).",
   ],
   hi: [
-    "मैं पं. विक्रम शर्मा हूँ — 18 वर्षों से ज्योतिष शास्त्र का अभ्यास कर रहा हूँ। मेरे विश्लेषण classical Parashari सिद्धांतों पर आधारित हैं — जन्म कुंडली, दशा और गोचर से स्पष्ट, व्यावहारिक मार्गदर्शन।",
+    "मैं Astro Naveen हूँ — Astrorely के मुख्य ज्योतिषी, ज्योतिष शास्त्र में गहन अभ्यास के साथ। मेरे विश्लेषण classical Parashari सिद्धांतों पर आधारित हैं — जन्म कुंडली, दशा और गोचर से स्पष्ट, व्यावहारिक मार्गदर्शन।",
     "मेरा मानना है कि ज्योतिष मार्ग पर दीपक है, बंधन नहीं। हर परामर्श निजी, गंभीर और सोच-समझकर निर्णय लेने में सहायक है — करियर, संबंध, स्वास्थ्य और जीवन के महत्वपूर्ण मोड़ पर।",
-    "अंग्रेज़ी और हिंदी में फ़ोन या WhatsApp पर, निर्धारित समय (IST) में परामर्श उपलब्ध है।",
+    "अंग्रेज़ी और हिंदी में Calendly, फ़ोन या WhatsApp पर, निर्धारित समय (IST) में परामर्श उपलब्ध है।",
   ],
 };

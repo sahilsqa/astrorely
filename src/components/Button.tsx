@@ -20,7 +20,7 @@ export function Button({
     "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-200";
   const variants = {
     primary:
-      "bg-gradient-to-r from-gold-600 to-gold-500 text-cosmic-950 shadow-lg shadow-gold-500/20 hover:shadow-gold-500/40 hover:brightness-110",
+      "bg-gradient-to-r from-gold-600 to-gold-500 text-on-gold shadow-lg shadow-gold-500/20 hover:shadow-gold-500/40 hover:brightness-110",
     secondary:
       "border border-gold-500/40 bg-gold-500/10 text-gold-400 hover:border-gold-400 hover:bg-gold-500/20",
     ghost: "text-cream-muted hover:text-gold-400",
@@ -43,22 +43,34 @@ export function Button({
   );
 }
 
-export function CallButton({ locale }: { locale: "en" | "hi" }) {
+export function CallButton({
+  locale,
+  phone = siteConfig.phone,
+}: {
+  locale: "en" | "hi";
+  phone?: string;
+}) {
   return (
-    <Button href={`tel:${siteConfig.phone}`} external variant="primary">
+    <Button href={`tel:${phone}`} external variant="secondary">
       <PhoneIcon />
-      {locale === "hi" ? "अभी कॉल करें" : "Call Now"}
+      {locale === "hi" ? "कॉल करें" : "Call"}
     </Button>
   );
 }
 
-export function WhatsAppButton({ locale }: { locale: "en" | "hi" }) {
-  const msg = encodeURIComponent(
-    "Hi, I'd like to book an astrology consultation on Astrorely."
-  );
+export function WhatsAppButton({
+  locale,
+  whatsapp = siteConfig.whatsapp,
+  message = "Hi, I'd like to book an astrology consultation on Astrorely.",
+}: {
+  locale: "en" | "hi";
+  whatsapp?: string;
+  message?: string;
+}) {
+  const msg = encodeURIComponent(message);
   return (
     <Button
-      href={`https://wa.me/${siteConfig.whatsapp}?text=${msg}`}
+      href={`https://wa.me/${whatsapp}?text=${msg}`}
       external
       variant="secondary"
     >

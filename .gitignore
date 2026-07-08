@@ -32,7 +32,18 @@ yarn-error.log*
 .env*.local
 .env
 
+# database
+/dev.db
+/dev.db-journal
+/prisma/dev.db
+/prisma/dev.db-journal
+
+# uploads (QR codes uploaded via admin)
+/public/uploads/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
 .vercel
+
+/src/generated/prisma
