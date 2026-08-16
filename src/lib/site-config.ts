@@ -5,9 +5,9 @@ export const siteConfig = {
   logo: "/astrorely-logo.jpg",
   domain: "astrorely.com",
   url: "https://astrorely.com",
-  phone: "+919876543210",
-  phoneDisplay: "+91 98765 43210",
-  whatsapp: "919876543210",
+  phone: "+919193356165",
+  phoneDisplay: "+91 91933 56165",
+  whatsapp: "919193356165",
   email: "contact@astrorely.com",
   astrologer: {
     name: "Astro Naveen",
