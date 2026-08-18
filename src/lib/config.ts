@@ -16,7 +16,7 @@ export async function getSiteSettingsWithFallback() {
     whatsapp: siteConfig.whatsapp,
     email: siteConfig.email,
     defaultCalendlyUrl: "https://calendly.com/astrorely/consultation",
-    upiQrUrl: "/payment-qr-placeholder.svg",
+    upiQrUrl: "/payment-qr.png",
     taglineEn: siteConfig.tagline,
     taglineHi: siteConfig.taglineHi,
     responseTimeHours: siteConfig.responseTimeHours,

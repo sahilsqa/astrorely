@@ -1,177 +1,167 @@
 import type { Locale } from "./site-config";
 
-export const schedule = [
-  {
-    daysEn: "Monday – Friday",
-    daysHi: "सोमवार – शुक्रवार",
-    hoursEn: "10:00 AM – 1:00 PM, 5:00 PM – 8:00 PM",
-    hoursHi: "10:00 AM – 1:00 PM, 5:00 PM – 8:00 PM",
-    typesEn: "Phone / WhatsApp call",
-    typesHi: "फ़ोन / WhatsApp कॉल",
-  },
-  {
-    daysEn: "Saturday",
-    daysHi: "शनिवार",
-    hoursEn: "10:00 AM – 2:00 PM",
-    hoursHi: "10:00 AM – 2:00 PM",
-    typesEn: "Phone / WhatsApp call",
-    typesHi: "फ़ोन / WhatsApp कॉल",
-  },
-  {
-    daysEn: "Sunday",
-    daysHi: "रविवार",
-    hoursEn: "Closed",
-    hoursHi: "बंद",
-    typesEn: "—",
-    typesHi: "—",
-  },
-];
+export type ServiceItem = {
+  slug: string;
+  nameEn: string;
+  nameHi: string;
+  descEn: string;
+  descHi: string;
+  priceInr: number;
+  practitioners?: string;
+};
 
-export const pricing = [
-  {
-    durationEn: "30 minutes",
-    durationHi: "30 मिनट",
-    price: "₹799",
-    descEn: "Focused guidance on one life area",
-    descHi: "एक विषय पर केंद्रित मार्गदर्शन",
-  },
-  {
-    durationEn: "60 minutes",
-    durationHi: "60 मिनट",
-    price: "₹1,499",
-    descEn: "In-depth chart reading & remedies discussion",
-    descHi: "विस्तृत कुंडली विश्लेषण और उपाय",
-  },
-];
+export type ServiceCategoryData = {
+  id: string;
+  icon: string;
+  titleEn: string;
+  titleHi: string;
+  subtitleEn: string;
+  subtitleHi: string;
+  practitioners?: string;
+  items: ServiceItem[];
+};
 
-export const serviceCategories = [
+export const serviceCategories: ServiceCategoryData[] = [
   {
     id: "soulbound",
     icon: "marriage",
-    titleEn: "SoulBound & Little Stars",
-    titleHi: "SoulBound & Little Stars",
-    subtitleEn: "Marriage & Children Advisory",
-    subtitleHi: "विवाह और संतान परामर्श",
+    titleEn: "Marriage & Children Astrology",
+    titleHi: "विवाह और संतान ज्योतिष",
+    subtitleEn: "Kundali matchmaking, marriage, and family guidance",
+    subtitleHi: "कुंडली मिलान, विवाह और परिवार मार्गदर्शन",
+    practitioners: "Naviin, Niishuu, Nitin",
     items: [
       {
-        nameEn: "SoulBound Matchmaking",
-        nameHi: "SoulBound Matchmaking",
+        slug: "kundali-matchmaking-consultation",
+        nameEn: "Kundali Matchmaking Consultation",
+        nameHi: "कुंडली मिलान परामर्श",
         descEn: "Advanced compatibility and mental tuning analysis.",
         descHi: "उन्नत मिलान और मानसिक सामंजस्य विश्लेषण।",
+        priceInr: 501,
       },
       {
-        nameEn: "Marriage Path Diagnostic",
-        nameHi: "Marriage Path Diagnostic",
+        slug: "marriage-consultation",
+        nameEn: "Marriage Consultation",
+        nameHi: "विवाह परामर्श",
         descEn: "Identifying planetary factors causing delays or friction.",
         descHi: "विवाह में देरी या कष्ट के ग्रह कारणों की पहचान।",
+        priceInr: 501,
       },
       {
-        nameEn: "Tie-The-Knot Counselling",
-        nameHi: "Tie-The-Knot Counselling",
+        slug: "tie-the-knot-guidance-consultation",
+        nameEn: "Tie-The-Knot guidance/Consultation",
+        nameHi: "Tie-The-Knot मार्गदर्शन/परामर्श",
         descEn: "Chart diagnostics combined with relationship counselling.",
         descHi: "कुंडली विश्लेषण के साथ संबंध परामर्श।",
+        priceInr: 799,
       },
       {
-        nameEn: "Cradle & Conception Analysis",
-        nameHi: "Cradle & Conception Analysis",
-        descEn: "Family planning timing and constellation-based naming.",
-        descHi: "परिवार नियोजन का शुभ समय और नक्षत्र-आधारित नामकरण।",
-      },
-      {
-        nameEn: "Child Profile & Guidance",
-        nameHi: "Child Profile & Guidance",
-        descEn: "Pediatric chart mapping for natural strengths and growth.",
+        slug: "child-profile-conception-consultation",
+        nameEn: "Child Profile & Conception Consultation",
+        nameHi: "संतान प्रोफ़ाइल और गर्भधारण परामर्श",
+        descEn: "Pediatric chart mapping for natural strengths, growth, and conception guidance.",
         descHi: "बच्चों की कुंडली से प्राकृतिक गुण और विकास मार्गदर्शन।",
+        priceInr: 751,
       },
     ],
   },
   {
     id: "destiny",
     icon: "career",
-    titleEn: "Destiny Navigator",
-    titleHi: "Destiny Navigator",
-    subtitleEn: "Career & Business Astrology",
-    subtitleHi: "करियर और व्यापार ज्योतिष",
+    titleEn: "Career & Business Astrology",
+    titleHi: "करियर और व्यापार ज्योतिष",
+    subtitleEn: "Job, business, and finance guidance",
+    subtitleHi: "नौकरी, व्यापार और वित्त मार्गदर्शन",
+    practitioners: "Naviin, Niishuu, Nitin",
     items: [
       {
-        nameEn: "Pathfinder Consultation",
-        nameHi: "Pathfinder Consultation",
-        descEn: "10th House analysis for Job vs. Business selection.",
-        descHi: "10वें भाव विश्लेषण — नौकरी या व्यापार का चुनाव।",
+        slug: "career-consultation",
+        nameEn: "Career Consultation",
+        nameHi: "करियर परामर्श",
+        descEn: "10th House analysis for job vs. business selection.",
+        descHi: "10वें भाव के विश्लेषण से नौकरी या व्यापार का चुनाव।",
+        priceInr: 501,
       },
       {
-        nameEn: "Rise & Ascend Blueprint",
-        nameHi: "Rise & Ascend Blueprint",
-        descEn: "Identifying optimal windows for job switches and promotions.",
+        slug: "business-consultation",
+        nameEn: "Business Consultation",
+        nameHi: "व्यापार परामर्श",
+        descEn: "Identifying auspicious windows for job changes and promotions.",
         descHi: "नौकरी बदलाव और पदोन्नति के शुभ समय की पहचान।",
+        priceInr: 751,
       },
       {
-        nameEn: "Cosmic Wealth Strategy",
-        nameHi: "Cosmic Wealth Strategy",
-        descEn: "Financial cycle mapping and business investment timing.",
-        descHi: "वित्तीय चक्र मानचित्रण और व्यापारिक निवेश का समय।",
+        slug: "finance-related-consultation",
+        nameEn: "Finance Related Consultation",
+        nameHi: "वित्त संबंधी परामर्श",
+        descEn: "Chart-based guidance on money flow, savings, and financial timing.",
+        descHi: "कुंडली के आधार पर धन प्रवाह, बचत और वित्तीय समय का मार्गदर्शन।",
+        priceInr: 501,
       },
     ],
   },
   {
     id: "career-alignment",
     icon: "alignment",
-    titleEn: "Career Alignment Counselling",
-    titleHi: "Career Alignment Counselling",
-    subtitleEn: "Professional Growth & Transition",
+    titleEn: "Career Counselling",
+    titleHi: "करियर परामर्श",
+    subtitleEn: "Professional growth and career change",
     subtitleHi: "पेशेवर विकास और करियर परिवर्तन",
     items: [
       {
+        slug: "career-alignment-counselling",
         nameEn: "Career Alignment Counselling",
         nameHi: "Career Alignment Counselling",
         descEn: "Chart-informed guidance to align your skills, values, and professional path.",
         descHi: "कौशल, मूल्यों और करियर दिशा को सामंजस्य में लाने के लिए कुंडली-आधारित मार्गदर्शन।",
+        priceInr: 501,
+        practitioners: "Naviin, Sahil",
       },
       {
-        nameEn: "Job-Search Resilience & Transition",
-        nameHi: "Job-Search Resilience & Transition",
-        descEn: "Support through job changes, gaps, and uncertainty with clarity and confidence.",
-        descHi: "नौकरी बदलाव, अंतराल और अनिश्चितता में स्पष्टता और आत्मविश्वास के साथ सहायता।",
+        slug: "job-guidance",
+        nameEn: "Job guidance",
+        nameHi: "नौकरी मार्गदर्शन",
+        descEn: "Support through job changes, gaps, and uncertainty.",
+        descHi: "नौकरी बदलाव, अंतराल और अनिश्चितता में सहायता।",
+        priceInr: 501,
+        practitioners: "Naviin, Sahil",
       },
       {
-        nameEn: "Workplace Dynamics & Leadership Counselling",
-        nameHi: "Workplace Dynamics & Leadership Counselling",
-        descEn: "Navigating office relationships, team challenges, and leadership growth.",
-        descHi: "कार्यस्थल संबंध, टीम चुनौतियाँ और नेतृत्व विकास में मार्गदर्शन।",
-      },
-      {
-        nameEn: "IT & Tech Career Transition",
-        nameHi: "IT & Tech Career Transition",
-        descEn: "Specialised counselling for tech professionals changing roles, stacks, or career tracks.",
-        descHi: "टेक पेशेवरों के लिए भूमिका, स्किल या करियर ट्रैक बदलने में विशेष परामर्श।",
+        slug: "it-tech-career-guidance",
+        nameEn: "IT & Tech Career guidance",
+        nameHi: "IT & Tech करियर मार्गदर्शन",
+        descEn: "Specialised counselling for tech professionals changing roles, skills, or career tracks.",
+        descHi: "टेक पेशेवरों के लिए भूमिका, स्किल या करियर ट्रैक बदलने पर विशेष परामर्श।",
+        priceInr: 751,
+        practitioners: "Sahil",
       },
     ],
   },
   {
     id: "mental",
     icon: "healing",
-    titleEn: "Mental Healing & Strength Sessions",
-    titleHi: "Mental Healing & Strength Sessions",
-    subtitleEn: "Wellness & Emotional Support",
+    titleEn: "Mental Healing & Strength Counselling",
+    titleHi: "मानसिक उपचार और शक्ति परामर्श",
+    subtitleEn: "Wellness and emotional support",
     subtitleHi: "कल्याण और भावनात्मक सहायता",
     items: [
       {
+        slug: "personal-healing-stress-management",
         nameEn: "Personal Healing & Stress Management",
         nameHi: "Personal Healing & Stress Management",
-        descEn: "Private, 1-on-1 standalone wellness counselling.",
+        descEn: "Private, 1-on-1 wellness and stress-management counselling.",
         descHi: "निजी, एक-से-एक स्वास्थ्य और तनाव प्रबंधन परामर्श।",
+        priceInr: 751,
+        practitioners: "Naviin, Niishuu",
       },
       {
-        nameEn: "Emotional Wellness & Move-On Support",
-        nameHi: "Emotional Wellness & Move-On Support",
-        descEn: "Guidance for breakups, divorce, or personal grief.",
+        slug: "emotional-wellness-support",
+        nameEn: "Emotional Wellness Support",
+        nameHi: "भावनात्मक स्वास्थ्य सहायता",
+        descEn: "Emotional guidance for breakups, divorce, or personal grief.",
         descHi: "ब्रेकअप, तलाक या व्यक्तिगत शोक में भावनात्मक मार्गदर्शन।",
-      },
-      {
-        nameEn: "Marriage Counselling",
-        nameHi: "Marriage Counselling",
-        descEn: "Relationship guidance and chart-based counselling for marriage readiness and harmony.",
-        descHi: "विवाह की तैयारी और सामंजस्य के लिए संबंध मार्गदर्शन और कुंडली-आधारित परामर्श।",
+        priceInr: 751,
+        practitioners: "Naviin, Niishuu",
       },
     ],
   },
@@ -180,26 +170,35 @@ export const serviceCategories = [
     icon: "gemstone",
     titleEn: "AstroRely Certified Gemstone Advisory",
     titleHi: "AstroRely Certified Gemstone Advisory",
-    subtitleEn: "Chart-Specific Remedies",
+    subtitleEn: "Chart-specific remedies",
     subtitleHi: "कुंडली-विशिष्ट उपाय",
+    practitioners: "Naviin, Niishuu, Nitin",
     items: [
       {
+        slug: "chart-specific-gemstone-recommendation",
         nameEn: "Chart-Specific Gemstone Recommendation",
         nameHi: "Chart-Specific Gemstone Recommendation",
         descEn: "Identifying the exact stone, weight, and metal needed.",
-        descHi: "सही रत्न, वजन और धातु की सटीक पहचान।",
+        descHi: "सही रत्न, वजन और धातु की पहचान।",
+        priceInr: 501,
       },
+    ],
+  },
+  {
+    id: "tarot",
+    icon: "general",
+    titleEn: "Tarot",
+    titleHi: "टैरो",
+    subtitleEn: "Book a tarot reading",
+    subtitleHi: "टैरो रीडिंग बुक करें",
+    items: [
       {
-        nameEn: "100% Certified Gemstones",
-        nameHi: "100% Certified Gemstones",
-        descEn: "Sourcing premium, lab-certified stones with verification cards.",
-        descHi: "प्रीमियम, प्रयोगशाला-प्रमाणित रत्न और सत्यापन कार्ड।",
-      },
-      {
-        nameEn: "Aura Crystals & Rudraksha Selection",
-        nameHi: "Aura Crystals & Rudraksha Selection",
-        descEn: "Expert selection of wearable crystals and authentic Rudrakshas.",
-        descHi: "पहनने योग्य क्रिस्टल और प्रामाणिक रुद्राक्ष का विशेषज्ञ चयन।",
+        slug: "tarot-reading",
+        nameEn: "Tarot Reading",
+        nameHi: "टैरो रीडिंग",
+        descEn: "A focused tarot session with your chosen reader.",
+        descHi: "अपने चुने हुए रीडर के साथ केंद्रित टैरो सत्र।",
+        priceInr: 499,
       },
     ],
   },
@@ -208,17 +207,17 @@ export const serviceCategories = [
 export const howItWorks = [
   {
     step: 1,
-    titleEn: "Choose a service",
-    titleHi: "सेवा चुनें",
-    descEn: "Browse our services or tarot readers, then book on Calendly or select a service in the contact form.",
-    descHi: "सेवाएँ या टैरो रीडर देखें, फिर Calendly पर बुक करें या संपर्क फ़ॉर्म में सेवा चुनें।",
+    titleEn: "Choose astrologer & service",
+    titleHi: "ज्योतिषी और सेवा चुनें",
+    descEn: "Pick an astrologer and the service you need, then book or continue on WhatsApp.",
+    descHi: "ज्योतिषी और सेवा चुनें, फिर बुक करें या WhatsApp पर जारी रखें।",
   },
   {
     step: 2,
-    titleEn: "Confirm your slot",
-    titleHi: "समय तय करें",
-    descEn: "Calendly confirms your session instantly. Google Meet link is shared for the consultation.",
-    descHi: "Calendly से सत्र तुरंत कन्फर्म होता है। Google Meet लिंक साझा किया जाता है।",
+    titleEn: "Book your slot",
+    titleHi: "समय बुक करें",
+    descEn: "Use the calendar to confirm your session, or message us on WhatsApp.",
+    descHi: "कैलेंडर से सत्र कन्फर्म करें, या WhatsApp पर संदेश भेजें।",
   },
   {
     step: 3,
@@ -260,32 +259,105 @@ export const astrologyExplainer = {
 
 export const topicOptions: Record<Locale, { value: string; label: string }[]> = {
   en: [
-    { value: "soulbound", label: "SoulBound & Little Stars (Marriage & Children)" },
-    { value: "destiny", label: "Destiny Navigator (Career & Business)" },
-    { value: "career-alignment", label: "Career Alignment Counselling" },
-    { value: "mental", label: "Mental Healing & Strength" },
+    { value: "soulbound", label: "Marriage & Children Astrology" },
+    { value: "destiny", label: "Career & Business Astrology" },
+    { value: "career-alignment", label: "Career Counselling" },
+    { value: "mental", label: "Mental Healing & Strength Counselling" },
     { value: "gemstone", label: "Certified Gemstone Advisory" },
+    { value: "tarot", label: "Tarot Reading" },
     { value: "other", label: "Other" },
   ],
   hi: [
-    { value: "soulbound", label: "SoulBound & Little Stars (विवाह और संतान)" },
-    { value: "destiny", label: "Destiny Navigator (करियर और व्यापार)" },
-    { value: "career-alignment", label: "Career Alignment Counselling" },
-    { value: "mental", label: "Mental Healing & Strength" },
+    { value: "soulbound", label: "विवाह और संतान ज्योतिष" },
+    { value: "destiny", label: "करियर और व्यापार ज्योतिष" },
+    { value: "career-alignment", label: "करियर परामर्श" },
+    { value: "mental", label: "मानसिक उपचार और शक्ति परामर्श" },
     { value: "gemstone", label: "Certified Gemstone Advisory" },
+    { value: "tarot", label: "टैरो रीडिंग" },
     { value: "other", label: "अन्य" },
   ],
 };
 
-export const aboutBio: Record<Locale, string[]> = {
+export const aboutIntro: Record<Locale, string[]> = {
   en: [
-    "I am Astro Naveen, lead astrologer at Astrorely, with deep practice in Jyotish Shastra. My readings draw from classical Parashari principles — examining your birth chart, dasha periods, and planetary transits to offer clear, practical guidance.",
-    "I believe astrology is a lamp on the path, not a cage. Every consultation is private, thoughtful, and focused on helping you make informed decisions about career, relationships, health, and life's important transitions.",
-    "Consultations are available in English and Hindi via Calendly, phone, or WhatsApp during scheduled hours (IST).",
+    "We are AstroRely’s Lead Astrologers, practicing Jyotish Shastra with a focus on classical Parashari principles. Our consultations combine birth-chart analysis, dasha periods, planetary transits, and practical counselling to help you gain clarity on important life decisions.",
+    "We offer personalized guidance across marriage & kundali matchmaking, children & family planning, career & business, job and career transitions, workplace & leadership challenges, emotional wellness, and gemstone, crystal & Rudraksha advisory.",
+    "We believe astrology is a lamp on the path, not a cage. Our goal is to provide thoughtful, private, and practical guidance — helping you understand possibilities and make informed decisions.",
+    "Consultations available in English & Hindi via phone or WhatsApp during scheduled IST hours.",
   ],
   hi: [
-    "मैं Astro Naveen हूँ — Astrorely के मुख्य ज्योतिषी, ज्योतिष शास्त्र में गहन अभ्यास के साथ। मेरे विश्लेषण classical Parashari सिद्धांतों पर आधारित हैं — जन्म कुंडली, दशा और गोचर से स्पष्ट, व्यावहारिक मार्गदर्शन।",
-    "मेरा मानना है कि ज्योतिष मार्ग पर दीपक है, बंधन नहीं। हर परामर्श निजी, गंभीर और सोच-समझकर निर्णय लेने में सहायक है — करियर, संबंध, स्वास्थ्य और जीवन के महत्वपूर्ण मोड़ पर।",
-    "अंग्रेज़ी और हिंदी में Calendly, फ़ोन या WhatsApp पर, निर्धारित समय (IST) में परामर्श उपलब्ध है।",
+    "हम AstroRely के मुख्य ज्योतिषी हैं, शास्त्रीय पाराशरी सिद्धांतों पर केंद्रित ज्योतिष शास्त्र का अभ्यास करते हैं। हमारे परामर्श में जन्म-कुंडली विश्लेषण, दशा अवधि, ग्रह गोचर और व्यावहारिक काउंसलिंग शामिल है, ताकि महत्वपूर्ण निर्णयों में स्पष्टता मिले।",
+    "हम विवाह और कुंडली मिलान, संतान और परिवार नियोजन, करियर और व्यापार, नौकरी और करियर परिवर्तन, कार्यस्थल और नेतृत्व चुनौतियाँ, भावनात्मक स्वास्थ्य, तथा रत्न, क्रिस्टल और रुद्राक्ष सलाह पर व्यक्तिगत मार्गदर्शन देते हैं।",
+    "हम मानते हैं कि ज्योतिष मार्ग पर दीपक है, पिंजरा नहीं। हमारा लक्ष्य विचारशील, निजी और व्यावहारिक मार्गदर्शन देना है — संभावनाओं को समझने और सूझ-बूझ से निर्णय लेने में मदद।",
+    "परामर्श अंग्रेज़ी और हिंदी में फ़ोन या WhatsApp पर, निर्धारित IST समय में उपलब्ध है।",
   ],
 };
+
+export const astrologerProfiles = [
+  {
+    slug: "naveen",
+    nameEn: "Astro Naviin",
+    nameHi: "एस्ट्रो नवीन",
+    titleEn: "Lead Vedic Astrologer",
+    titleHi: "मुख्य वैदिक ज्योतिषी",
+    photo: "/astrologer-placeholder.svg",
+    calendlyUrl: "https://calendly.com/astrorely/consultation",
+    isTarot: true,
+    sortOrder: 0,
+    hoursEn: "",
+    hoursHi: "",
+    bioEn:
+      "He specializes in Kundali matchmaking, marriage counseling and career or business astrology. He also provides job guidance, career alignment counseling, personal healing, and stress management support.",
+    bioHi:
+      "वे कुंडली मिलान, विवाह परामर्श और करियर या व्यापार ज्योतिष में विशेषज्ञ हैं। वे नौकरी मार्गदर्शन, करियर संरेखण परामर्श, व्यक्तिगत उपचार और तनाव प्रबंधन भी देते हैं।",
+  },
+  {
+    slug: "niishuu",
+    nameEn: "Astro Niishuu",
+    nameHi: "एस्ट्रो नीशू",
+    titleEn: "Vedic Astrologer",
+    titleHi: "वैदिक ज्योतिषी",
+    photo: "/astrologers/niishuu.jpg",
+    calendlyUrl: "https://calendly.com/astrorely/consultation",
+    isTarot: true,
+    sortOrder: 1,
+    hoursEn: "11:00 AM – 2:00 PM · 4:00 PM – 6:00 PM · 9:00 PM – 11:00 PM (IST, everyday)",
+    hoursHi: "सुबह 11:00 – दोपहर 2:00 · शाम 4:00 – 6:00 · रात 9:00 – 11:00 (IST, प्रतिदिन)",
+    bioEn:
+      "She delivers expert astrology for marriage Kundalis, matchmaking, progeny planning, and relationship counseling. Her sessions combine sharp planetary insights for family harmony with personal mental healing support.",
+    bioHi:
+      "वे विवाह कुंडली, मिलान, संतान योजना और संबंध परामर्श में विशेषज्ञ ज्योतिष देती हैं। उनके सत्र पारिवारिक सामंजस्य के लिए ग्रह अंतर्दृष्टि को व्यक्तिगत मानसिक उपचार से जोड़ते हैं।",
+  },
+  {
+    slug: "nitin",
+    nameEn: "Astro Nitin",
+    nameHi: "एस्ट्रो नितिन",
+    titleEn: "Vedic Astrologer",
+    titleHi: "वैदिक ज्योतिषी",
+    photo: "/astrologers/nitin.jpg",
+    calendlyUrl: "https://calendly.com/astrorely/consultation",
+    isTarot: true,
+    sortOrder: 2,
+    hoursEn: "9:00 AM – 10:00 AM and 9:00 PM – 10:00 PM (IST, everyday)",
+    hoursHi: "सुबह 9:00 – 10:00 और रात 9:00 – 10:00 (IST, प्रतिदिन)",
+    bioEn:
+      "He offers focused astrology in career development, business consulting, and Kundali matchmaking, combining job guidance with personal healing for overall well-being.",
+    bioHi:
+      "वे करियर विकास, व्यापार परामर्श और कुंडली मिलान में केंद्रित ज्योतिष देते हैं, और नौकरी मार्गदर्शन को समग्र स्वास्थ्य के लिए व्यक्तिगत उपचार से जोड़ते हैं।",
+  },
+  {
+    slug: "sahil",
+    nameEn: "Sahil",
+    nameHi: "साहिल",
+    titleEn: "Career Counsellor",
+    titleHi: "करियर काउंसलर",
+    photo: "/astrologer-placeholder.svg",
+    calendlyUrl: "https://calendly.com/astrorely/consultation",
+    isTarot: false,
+    sortOrder: 3,
+    hoursEn: "",
+    hoursHi: "",
+    bioEn: "Career alignment, job guidance, and IT & tech career counselling.",
+    bioHi: "करियर संरेखण, नौकरी मार्गदर्शन, और IT एवं टेक करियर परामर्श।",
+  },
+];

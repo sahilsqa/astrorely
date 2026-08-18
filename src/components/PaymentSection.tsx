@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { formatInr } from "@/lib/format";
+import { siteConfig } from "@/lib/site-config";
 
 export interface PaymentServiceOption {
   id: string;
@@ -93,15 +94,19 @@ export function PaymentSection({
               <p className="mt-1 font-display text-3xl font-semibold text-gold-400">
                 {formatInr(selected.priceInr)}
               </p>
-              <div className="mx-auto mt-4 flex h-52 w-52 items-center justify-center rounded-xl bg-white p-3">
+              <div className="mx-auto mt-4 flex h-64 w-44 items-center justify-center rounded-xl bg-white p-2">
                 <Image
                   src={upiQrUrl}
                   alt={isHi ? "UPI QR कोड" : "UPI QR code"}
-                  width={200}
-                  height={200}
+                  width={176}
+                  height={240}
                   className="h-full w-full object-contain"
                 />
               </div>
+              <p className="mt-3 text-sm text-cream">{siteConfig.upiId}</p>
+              <p className="mt-1 text-xs text-cream-muted">
+                {isHi ? "PhonePe / UPI ID" : "PhonePe / UPI ID"}
+              </p>
             </div>
           </div>
         </div>

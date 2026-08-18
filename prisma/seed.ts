@@ -1,37 +1,38 @@
 import "dotenv/config";
 import { createPrismaClient } from "../src/lib/db";
-import { serviceCategories } from "../src/lib/content";
+import { astrologerProfiles, serviceCategories } from "../src/lib/content";
 
 const prisma = createPrismaClient();
 
 const PLACEHOLDER_CALENDLY = "https://calendly.com/astrorely/consultation";
-
-function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
 
 async function main() {
   await prisma.siteSettings.upsert({
     where: { id: "default" },
     create: {
       id: "default",
-      phone: "+919876543210",
-      phoneDisplay: "+91 98765 43210",
-      whatsapp: "919876543210",
-      email: "contact@astrorely.com",
+      phone: "+919193356165",
+      phoneDisplay: "+91 91933 56165",
+      whatsapp: "919193356165",
+      email: "consult@astrorely.com",
       defaultCalendlyUrl: PLACEHOLDER_CALENDLY,
-      upiQrUrl: "/payment-qr-placeholder.svg",
+      upiQrUrl: "/payment-qr.png",
       taglineEn: "Astrology You Can Rely On",
       taglineHi: "ज्योतिष जिस पर भरोसा कर सकते हैं",
       responseTimeHours: 24,
     },
-    update: {},
+    update: {
+      phone: "+919193356165",
+      phoneDisplay: "+91 91933 56165",
+      whatsapp: "919193356165",
+      email: "consult@astrorely.com",
+      upiQrUrl: "/payment-qr.png",
+    },
   });
 
+  const keepSlugs = new Set<string>();
   let categoryOrder = 0;
+
   for (const category of serviceCategories) {
     await prisma.serviceCategory.upsert({
       where: { id: category.id },
@@ -42,6 +43,7 @@ async function main() {
         titleHi: category.titleHi,
         subtitleEn: category.subtitleEn,
         subtitleHi: category.subtitleHi,
+        practitioners: category.practitioners ?? "",
         sortOrder: categoryOrder++,
       },
       update: {
@@ -50,25 +52,25 @@ async function main() {
         titleHi: category.titleHi,
         subtitleEn: category.subtitleEn,
         subtitleHi: category.subtitleHi,
+        practitioners: category.practitioners ?? "",
         sortOrder: categoryOrder - 1,
       },
     });
 
     let serviceOrder = 0;
     for (const item of category.items) {
-      const slug = slugify(item.nameEn);
-      const defaultPrice = category.id === "gemstone" ? 999 : 799;
-
+      keepSlugs.add(item.slug);
       await prisma.service.upsert({
-        where: { slug },
+        where: { slug: item.slug },
         create: {
-          slug,
+          slug: item.slug,
           categoryId: category.id,
           nameEn: item.nameEn,
           nameHi: item.nameHi,
           descEn: item.descEn,
           descHi: item.descHi,
-          priceInr: defaultPrice,
+          priceInr: item.priceInr,
+          practitioners: item.practitioners ?? "",
           sortOrder: serviceOrder++,
           active: true,
         },
@@ -78,55 +80,34 @@ async function main() {
           nameHi: item.nameHi,
           descEn: item.descEn,
           descHi: item.descHi,
+          priceInr: item.priceInr,
+          practitioners: item.practitioners ?? "",
           sortOrder: serviceOrder - 1,
+          active: true,
         },
       });
     }
   }
 
-  const astrologers = [
-    {
-      slug: "naveen",
-      nameEn: "Astro Naveen",
-      nameHi: "एस्ट्रो नवीन",
-      titleEn: "Vedic Astrologer & Tarot Reader",
-      titleHi: "वैदिक ज्योतिषी और टैरो विशेषज्ञ",
-      photo: "/astrologer-placeholder.svg",
-      calendlyUrl: "https://calendly.com/astro-naveen/tarot-reading",
-      isTarot: true,
-      sortOrder: 0,
-    },
-    {
-      slug: "niishuu",
-      nameEn: "Astro Niishuu",
-      nameHi: "एस्ट्रो नीशू",
-      titleEn: "Tarot Reader",
-      titleHi: "टैरो विशेषज्ञ",
-      photo: "/astrologer-placeholder.svg",
-      calendlyUrl: "https://calendly.com/astro-niishuu/tarot-reading",
-      isTarot: true,
-      sortOrder: 1,
-    },
-    {
-      slug: "nitin",
-      nameEn: "Astro Nitin",
-      nameHi: "एस्ट्रो नितिन",
-      titleEn: "Tarot Reader",
-      titleHi: "टैरो विशेषज्ञ",
-      photo: "/astrologer-placeholder.svg",
-      calendlyUrl: "https://calendly.com/astro-nitin/tarot-reading",
-      isTarot: true,
-      sortOrder: 2,
-    },
-  ];
+  await prisma.service.updateMany({
+    where: { slug: { notIn: [...keepSlugs] } },
+    data: { active: false },
+  });
 
-  for (const astrologer of astrologers) {
+  const keepAstrologerSlugs = astrologerProfiles.map((profile) => profile.slug);
+
+  for (const astrologer of astrologerProfiles) {
     await prisma.astrologer.upsert({
       where: { slug: astrologer.slug },
       create: astrologer,
       update: astrologer,
     });
   }
+
+  await prisma.astrologer.updateMany({
+    where: { slug: { notIn: keepAstrologerSlugs } },
+    data: { active: false },
+  });
 }
 
 main()

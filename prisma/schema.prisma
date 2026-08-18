@@ -22,14 +22,15 @@ model SiteSettings {
 }
 
 model ServiceCategory {
-  id         String    @id
-  icon       String
-  titleEn    String
-  titleHi    String
-  subtitleEn String
-  subtitleHi String
-  sortOrder  Int       @default(0)
-  services   Service[]
+  id            String    @id
+  icon          String
+  titleEn       String
+  titleHi       String
+  subtitleEn    String
+  subtitleHi    String
+  practitioners String    @default("")
+  sortOrder     Int       @default(0)
+  services      Service[]
 }
 
 model Service {
@@ -39,11 +40,12 @@ model Service {
   category   ServiceCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   nameEn     String
   nameHi     String
-  descEn     String
-  descHi     String
-  priceInr   Int
-  sortOrder  Int             @default(0)
-  active     Boolean         @default(true)
+  descEn         String
+  descHi         String
+  priceInr       Int
+  practitioners  String          @default("")
+  sortOrder      Int             @default(0)
+  active         Boolean         @default(true)
   inquiries  Inquiry[]
 }
 
@@ -56,6 +58,10 @@ model Astrologer {
   titleHi     String
   photo       String
   calendlyUrl String
+  hoursEn     String  @default("")
+  hoursHi     String  @default("")
+  bioEn       String  @default("")
+  bioHi       String  @default("")
   isTarot     Boolean @default(false)
   sortOrder   Int     @default(0)
   active      Boolean @default(true)
@@ -63,9 +69,10 @@ model Astrologer {
 
 model Inquiry {
   id          String   @id @default(cuid())
-  name        String
-  phone       String
-  serviceId   String?
+  name           String
+  phone          String
+  astrologerName String   @default("")
+  serviceId      String?
   service     Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
   serviceName String
   locale      String

@@ -20,8 +20,8 @@ export async function generateMetadata({
     title: locale === "hi" ? "सेवाएँ" : "Services",
     description:
       locale === "hi"
-        ? "SoulBound, Destiny Navigator, Career Alignment, Mental Healing और Gemstone Advisory — AstroRely की पूरी सेवा सूची।"
-        : "Full AstroRely service catalog — SoulBound, Destiny Navigator, Career Alignment, Mental Healing, and Gemstone Advisory.",
+        ? "विवाह, करियर, व्यापार, मानसिक उपचार और रत्न सलाह — AstroRely की पूरी सेवा सूची।"
+        : "Full AstroRely service catalog — marriage, career, business, healing, and gemstone advisory.",
   };
 }
 
@@ -59,8 +59,8 @@ export default async function ServicesPage({
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-cream-muted">
           {isHi
-            ? "हर सेवा के लिए Calendly पर बुक करें या UPI से भुगतान करें।"
-            : "Book any service on Calendly or pay via UPI."}
+            ? "ज्योतिषी और सेवा चुनें, कैलेंडर पर बुक करें या UPI से भुगतान करें।"
+            : "Choose an astrologer and service, book on the calendar, or pay via UPI."}
         </p>
 
         <div className="mt-16 space-y-16">
@@ -77,6 +77,9 @@ export default async function ServicesPage({
                   <p className="text-subheading mt-1 text-sm">
                     {isHi ? cat.subtitleHi : cat.subtitleEn}
                   </p>
+                  {cat.practitioners ? (
+                    <p className="mt-1 text-xs text-gold-400">{cat.practitioners}</p>
+                  ) : null}
                 </div>
               </div>
 
@@ -91,6 +94,9 @@ export default async function ServicesPage({
                         <p className="mt-2 text-sm leading-relaxed text-cream-muted">
                           {isHi ? item.descHi : item.descEn}
                         </p>
+                        {item.practitioners ? (
+                          <p className="mt-2 text-xs text-gold-400">{item.practitioners}</p>
+                        ) : null}
                       </div>
                       <div className="flex shrink-0 flex-col items-end gap-3">
                         <p className="font-display text-xl font-semibold text-gold-400">
@@ -116,13 +122,13 @@ export default async function ServicesPage({
           </h2>
           <p className="mx-auto mt-3 max-w-md text-sm text-cream-muted">
             {isHi
-              ? "Calendly पर बुक करें, UPI QR से भुगतान करें, या सेवा चुनकर WhatsApp पर संपर्क करें।"
-              : "Book on Calendly, pay via UPI QR, or select a service and reach us on WhatsApp."}
+              ? "कैलेंडर पर बुक करें, UPI QR से भुगतान करें, या सेवा चुनकर WhatsApp पर संपर्क करें।"
+              : "Book on the calendar, pay via UPI QR, or select a service and reach us on WhatsApp."}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
             <CalendlyButton
               url={settings.defaultCalendlyUrl}
-              label={isHi ? "Calendly पर बुक करें" : "Book on Calendly"}
+              label={isHi ? "कैलेंडर पर बुक करें" : "Book on calendar"}
             />
             <PaymentSection
               locale={locale}

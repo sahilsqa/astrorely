@@ -8,9 +8,15 @@ export interface ServiceOption {
   label: string;
 }
 
+export interface AstrologerOption {
+  slug: string;
+  label: string;
+}
+
 interface ContactFormProps {
   locale: Locale;
   services: ServiceOption[];
+  astrologers: AstrologerOption[];
 }
 
 const labels: Record<
@@ -19,36 +25,42 @@ const labels: Record<
     name: string;
     phone: string;
     service: string;
+    astrologer: string;
     submit: string;
     sending: string;
     success: string;
     error: string;
     selectService: string;
+    selectAstrologer: string;
   }
 > = {
   en: {
     name: "Full Name",
     phone: "WhatsApp Number",
     service: "Service",
+    astrologer: "Astrologer",
     submit: "Continue on WhatsApp",
     sending: "Submitting…",
     success: "Opening WhatsApp… If it didn't open, use the button below.",
     error: "Something went wrong. Please WhatsApp us directly.",
     selectService: "Select a service",
+    selectAstrologer: "Select an astrologer",
   },
   hi: {
     name: "पूरा नाम",
     phone: "WhatsApp नंबर",
     service: "सेवा",
+    astrologer: "ज्योतिषी",
     submit: "WhatsApp पर जारी रखें",
     sending: "भेजा जा रहा है…",
     success: "WhatsApp खोला जा रहा है… यदि न खुले, तो नीचे बटन दबाएँ।",
     error: "कुछ गलत हुआ। कृपया सीधे WhatsApp करें।",
     selectService: "सेवा चुनें",
+    selectAstrologer: "ज्योतिषी चुनें",
   },
 };
 
-export function ContactForm({ locale, services }: ContactFormProps) {
+export function ContactForm({ locale, services, astrologers }: ContactFormProps) {
   const t = labels[locale];
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [whatsappUrl, setWhatsappUrl] = useState("");
@@ -109,6 +121,19 @@ export function ContactForm({ locale, services }: ContactFormProps) {
 
       <Field label={t.phone} required>
         <input name="phone" type="tel" required className={inputClass} />
+      </Field>
+
+      <Field label={t.astrologer} required>
+        <select name="astrologerSlug" required defaultValue="" className={inputClass}>
+          <option value="" disabled>
+            {t.selectAstrologer}
+          </option>
+          {astrologers.map((astrologer) => (
+            <option key={astrologer.slug} value={astrologer.slug}>
+              {astrologer.label}
+            </option>
+          ))}
+        </select>
       </Field>
 
       <Field label={t.service} required>
