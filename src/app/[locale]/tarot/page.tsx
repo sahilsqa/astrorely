@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { CalendlyButton } from "@/components/CalendlyButton";
+import { AstrologerCard } from "@/components/AstrologerCard";
 import { getAstrologers, getSiteSettingsWithFallback } from "@/lib/config";
+import { formatInr } from "@/lib/format";
 import { localePath } from "@/lib/i18n";
 import type { Locale } from "@/lib/site-config";
+
+const TAROT_PRICE = 499;
 
 export async function generateMetadata({
   params,
@@ -15,8 +18,8 @@ export async function generateMetadata({
     title: locale === "hi" ? "टैरो" : "Tarot",
     description:
       locale === "hi"
-        ? "Astro Naveen, Niishuu और Nitin के साथ टैरो रीडिंग बुक करें।"
-        : "Book a tarot reading with Astro Naveen, Niishuu, or Nitin.",
+        ? "Astro Naviin, Niishuu और Nitin के साथ टैरो रीडिंग बुक करें।"
+        : "Book a tarot reading with Astro Naviin, Niishuu, or Nitin.",
   };
 }
 
@@ -43,36 +46,24 @@ export default async function TarotPage({
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-cream-muted">
           {isHi
-            ? "हमारे टैरो विशेषज्ञों के साथ सीधे Calendly पर सत्र बुक करें। सभी सत्र Google Meet पर होते हैं।"
-            : "Book a session directly on Calendly with our tarot readers. All sessions are held on Google Meet."}
+            ? `टैरो रीडिंग बुक करें — ${formatInr(TAROT_PRICE)}। ज्योतिषी चुनें और कैलेंडर से समय तय करें।`
+            : `Book a tarot reading for ${formatInr(TAROT_PRICE)}. Choose a reader and confirm your slot on the calendar.`}
         </p>
+
+        <div className="glass-panel mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6">
+          <div>
+            <p className="text-sm text-cream-muted">{isHi ? "टैरो सत्र" : "Tarot session"}</p>
+            <p className="font-display text-3xl font-semibold text-gold-400">{formatInr(TAROT_PRICE)}</p>
+          </div>
+          <CalendlyButton
+            url={settings.defaultCalendlyUrl}
+            label={isHi ? "बुक करें" : "Book"}
+          />
+        </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {astrologers.map((astrologer) => (
-            <article key={astrologer.id} className="glass-panel rounded-2xl p-6 text-center">
-              <div className="mx-auto h-28 w-28 overflow-hidden rounded-full border border-gold-500/20 bg-cosmic-900">
-                <Image
-                  src={astrologer.photo}
-                  alt={isHi ? astrologer.nameHi : astrologer.nameEn}
-                  width={112}
-                  height={112}
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <h2 className="mt-5 font-display text-xl font-semibold text-cream">
-                {isHi ? astrologer.nameHi : astrologer.nameEn}
-              </h2>
-              <p className="mt-1 text-sm text-gold-400">
-                {isHi ? astrologer.titleHi : astrologer.titleEn}
-              </p>
-              <div className="mt-6">
-                <CalendlyButton
-                  url={astrologer.calendlyUrl}
-                  label={isHi ? "बुक करें" : "Book Now"}
-                  className="w-full"
-                />
-              </div>
-            </article>
+            <AstrologerCard key={astrologer.id} astrologer={astrologer} locale={locale} />
           ))}
         </div>
 
@@ -85,8 +76,8 @@ export default async function TarotPage({
         <div className="glass-panel mt-16 rounded-2xl p-8 text-center">
           <p className="text-sm text-cream-muted">
             {isHi
-              ? "कोई और सेवा चाहिए? संपर्क फ़ॉर्म से सेवा चुनें — हम WhatsApp पर जवाब देंगे।"
-              : "Need another service? Use the contact form to select a service — we'll reply on WhatsApp."}
+              ? "कोई और सेवा चाहिए? संपर्क फ़ॉर्म से ज्योतिषी और सेवा चुनें — हम WhatsApp पर जवाब देंगे।"
+              : "Need another service? Choose an astrologer and service on the contact form — we'll reply on WhatsApp."}
           </p>
           <a
             href={localePath(locale, "/contact")}

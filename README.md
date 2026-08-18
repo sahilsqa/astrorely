@@ -19,7 +19,7 @@ Open [http://localhost:3000](http://localhost:3000) (redirects to `/en`).
 
 ## Configuration
 
-Edit [`src/lib/site-config.ts`](src/lib/site-config.ts) for phone, email, astrologer name, and photo.
+Edit [`src/lib/site-config.ts`](src/lib/site-config.ts) for phone, email, and UPI ID. Team profiles and hours live in [`src/lib/content.ts`](src/lib/content.ts) and are seeded into the database.
 
 For contact form email delivery, copy `.env.example` to `.env.local`:
 

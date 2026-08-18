@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site-config";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, phone, serviceId, locale, website } = body;
+    const { name, phone, serviceId, astrologerSlug, locale, website } = body;
 
     if (website) {
       return NextResponse.json({ ok: true });
@@ -17,19 +17,27 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
-    const [service, settings] = await Promise.all([
+    const [service, settings, astrologer] = await Promise.all([
       prisma.service.findUnique({ where: { id: serviceId } }),
       prisma.siteSettings.findUnique({ where: { id: "default" } }),
+      astrologerSlug
+        ? prisma.astrologer.findUnique({ where: { slug: astrologerSlug } })
+        : Promise.resolve(null),
     ]);
 
     if (!service) {
       return NextResponse.json({ error: "Invalid service" }, { status: 400 });
     }
 
+    const astrologerName = astrologer
+      ? `${astrologer.nameEn}`
+      : "";
+
     await prisma.inquiry.create({
       data: {
         name,
         phone,
+        astrologerName,
         serviceId: service.id,
         serviceName: service.nameEn,
         locale: locale || "en",
@@ -41,6 +49,7 @@ New inquiry from Astrorely.com
 
 Name: ${name}
 WhatsApp/Phone: ${phone}
+Astrologer: ${astrologerName || "Not specified"}
 Service: ${service.nameEn}
 Locale: ${locale || "en"}
 `.trim();
@@ -73,7 +82,9 @@ Locale: ${locale || "en"}
     }
 
     const whatsapp = settings?.whatsapp || siteConfig.whatsapp;
-    const whatsappMessage = `Hi, I'm ${name} (${phone}). I'm interested in ${service.nameEn} on Astrorely.`;
+    const whatsappMessage = astrologerName
+      ? `Hi, I'm ${name} (${phone}). I'd like to consult ${astrologerName} for ${service.nameEn} on Astrorely.`
+      : `Hi, I'm ${name} (${phone}). I'm interested in ${service.nameEn} on Astrorely.`;
     const whatsappUrl = buildWhatsAppUrl(whatsapp, whatsappMessage);
 
     return NextResponse.json({ ok: true, whatsappUrl });
