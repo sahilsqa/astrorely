@@ -6,6 +6,7 @@ interface Inquiry {
   id: string;
   name: string;
   phone: string;
+  astrologerName?: string;
   serviceName: string;
   locale: string;
   createdAt: string;
@@ -46,6 +47,7 @@ export default function AdminInquiriesPage() {
               <tr>
                 <th className="p-3">Name</th>
                 <th className="p-3">WhatsApp / Phone</th>
+                <th className="p-3">Astrologer</th>
                 <th className="p-3">Service</th>
                 <th className="p-3">Locale</th>
                 <th className="p-3">Submitted</th>
@@ -56,6 +58,7 @@ export default function AdminInquiriesPage() {
                 <tr key={inquiry.id} className="border-t border-slate-800">
                   <td className="p-3">{inquiry.name}</td>
                   <td className="p-3">{inquiry.phone}</td>
+                  <td className="p-3">{inquiry.astrologerName || "—"}</td>
                   <td className="p-3">{inquiry.serviceName}</td>
                   <td className="p-3">{inquiry.locale}</td>
                   <td className="p-3">{new Date(inquiry.createdAt).toLocaleString()}</td>
@@ -63,7 +66,7 @@ export default function AdminInquiriesPage() {
               ))}
               {inquiries.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="p-8 text-center text-slate-500">
+                  <td colSpan={6} className="p-8 text-center text-slate-500">
                     No inquiries yet.
                   </td>
                 </tr>

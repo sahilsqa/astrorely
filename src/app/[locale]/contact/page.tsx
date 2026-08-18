@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
-import { getAllServicesForSelect, getSiteSettingsWithFallback } from "@/lib/config";
+import { getAllServicesForSelect, getAstrologers, getSiteSettingsWithFallback } from "@/lib/config";
 import type { Locale } from "@/lib/site-config";
 
 export async function generateMetadata({
@@ -23,9 +23,10 @@ export default async function ContactPage({
   const locale = loc as Locale;
   const isHi = locale === "hi";
 
-  const [settings, services] = await Promise.all([
+  const [settings, services, astrologers] = await Promise.all([
     getSiteSettingsWithFallback(),
     getAllServicesForSelect(),
+    getAstrologers(),
   ]);
 
   const waMessage = encodeURIComponent(
@@ -37,6 +38,11 @@ export default async function ContactPage({
     label: isHi ? service.nameHi : service.nameEn,
   }));
 
+  const astrologerOptions = astrologers.map((astrologer) => ({
+    slug: astrologer.slug,
+    label: isHi ? astrologer.nameHi : astrologer.nameEn,
+  }));
+
   return (
     <div className="px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-4xl">
@@ -45,8 +51,8 @@ export default async function ContactPage({
         </h1>
         <p className="mt-4 text-lg text-cream-muted">
           {isHi
-            ? "अपना नाम, WhatsApp नंबर और सेवा चुनें — हम आपको WhatsApp पर जोड़ देंगे।"
-            : "Share your name, WhatsApp number, and service — we'll connect with you on WhatsApp."}
+            ? "अपना नाम, WhatsApp नंबर, ज्योतिषी और सेवा चुनें — हम आपको WhatsApp पर जोड़ देंगे।"
+            : "Share your name, WhatsApp number, astrologer, and service — we'll connect with you on WhatsApp."}
         </p>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-5">
@@ -76,9 +82,9 @@ export default async function ContactPage({
 
           <div className="glass-panel rounded-xl p-6 lg:col-span-3">
             <h2 className="mb-6 font-display text-xl font-semibold text-cream">
-              {isHi ? "सेवा चुनें" : "Select a Service"}
+              {isHi ? "ज्योतिषी और सेवा चुनें" : "Choose astrologer & service"}
             </h2>
-            <ContactForm locale={locale} services={serviceOptions} />
+            <ContactForm locale={locale} services={serviceOptions} astrologers={astrologerOptions} />
           </div>
         </div>
       </div>

@@ -11,6 +11,10 @@ interface AstrologerRow {
   titleHi: string;
   photo: string;
   calendlyUrl: string;
+  hoursEn: string;
+  hoursHi: string;
+  bioEn: string;
+  bioHi: string;
   isTarot: boolean;
   sortOrder: number;
   active: boolean;
@@ -24,6 +28,10 @@ const emptyAstrologer: Omit<AstrologerRow, "id"> = {
   titleHi: "",
   photo: "/astrologer-placeholder.svg",
   calendlyUrl: "",
+  hoursEn: "",
+  hoursHi: "",
+  bioEn: "",
+  bioHi: "",
   isTarot: true,
   sortOrder: 0,
   active: true,
@@ -91,6 +99,10 @@ export default function AdminAstrologersPage() {
               <Input label="Title (EN)" value={astrologer.titleEn} onChange={(v) => update(setAstrologers, index, { titleEn: v })} />
               <Input label="Title (HI)" value={astrologer.titleHi} onChange={(v) => update(setAstrologers, index, { titleHi: v })} />
               <Input label="Calendly URL" value={astrologer.calendlyUrl} onChange={(v) => update(setAstrologers, index, { calendlyUrl: v })} className="sm:col-span-2" />
+              <Input label="Hours (EN)" value={astrologer.hoursEn} onChange={(v) => update(setAstrologers, index, { hoursEn: v })} className="sm:col-span-2" />
+              <Input label="Hours (HI)" value={astrologer.hoursHi} onChange={(v) => update(setAstrologers, index, { hoursHi: v })} className="sm:col-span-2" />
+              <Input label="Bio (EN)" value={astrologer.bioEn} onChange={(v) => update(setAstrologers, index, { bioEn: v })} className="sm:col-span-2" />
+              <Input label="Bio (HI)" value={astrologer.bioHi} onChange={(v) => update(setAstrologers, index, { bioHi: v })} className="sm:col-span-2" />
               <Input label="Sort order" value={String(astrologer.sortOrder)} onChange={(v) => update(setAstrologers, index, { sortOrder: Number(v) || 0 })} />
             </div>
             <div className="mt-3 flex flex-wrap gap-4 text-sm">

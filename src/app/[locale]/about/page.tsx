@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { aboutBio } from "@/lib/content";
+import { aboutIntro } from "@/lib/content";
+import { getAstrologers } from "@/lib/config";
+import { AstrologerCard } from "@/components/AstrologerCard";
 import { siteConfig, type Locale } from "@/lib/site-config";
 
 export async function generateMetadata({
@@ -22,44 +23,34 @@ export default async function AboutPage({
   const { locale: loc } = await params;
   const locale = loc as Locale;
   const isHi = locale === "hi";
-  const { astrologer } = siteConfig;
-  const bio = aboutBio[locale];
+  const intro = aboutIntro[locale];
+  const astrologers = (await getAstrologers()).filter((person) => person.slug !== "sahil");
 
   return (
     <div className="px-4 py-16 sm:px-6 sm:py-24">
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <p className="text-eyebrow">
-          {isHi ? "आपके ज्योतिषी" : "Your Astrologer"}
+          {isHi ? "आपके ज्योतिषी" : "Your Astrologers"}
         </p>
         <h1 className="mt-2 font-display text-4xl font-semibold text-cream sm:text-5xl">
-          {isHi ? astrologer.nameHi : astrologer.name}
+          {isHi
+            ? "एस्ट्रो नवीन, एस्ट्रो नीशू और एस्ट्रो नितिन से मिलें"
+            : "Meet Astro Naviin, Astro Niishuu & Astro Nitin"}
         </h1>
+        <p className="mt-3 text-lg text-gold-400">
+          {isHi ? "AstroRely के मुख्य ज्योतिषी" : "Lead Astrologers at AstroRely"}
+        </p>
 
-        <div className="mt-12 flex flex-col gap-10 md:flex-row md:items-start">
-          <div className="mx-auto shrink-0 md:mx-0">
-            <div className="relative h-64 w-64 overflow-hidden rounded-2xl border-2 border-gold-500/30 shadow-2xl shadow-gold-500/10">
-              <Image
-                src={astrologer.photo}
-                alt={isHi ? astrologer.nameHi : astrologer.name}
-                width={256}
-                height={256}
-                className="h-full w-full object-cover"
-                priority
-              />
-            </div>
-            <div className="mt-4 text-center text-sm text-cream-muted md:text-left">
-              <p>{astrologer.experienceYears}+ {isHi ? "वर्ष अनुभव" : "years of practice"}</p>
-              <p className="mt-1">
-                {isHi ? astrologer.languagesHi.join(" · ") : astrologer.languages.join(" · ")}
-              </p>
-            </div>
-          </div>
+        <div className="mt-10 space-y-5 text-cream-muted leading-relaxed">
+          {intro.map((para) => (
+            <p key={para}>{para}</p>
+          ))}
+        </div>
 
-          <div className="space-y-5 text-cream-muted leading-relaxed">
-            {bio.map((para, i) => (
-              <p key={i}>{para}</p>
-            ))}
-          </div>
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {astrologers.map((astrologer) => (
+            <AstrologerCard key={astrologer.id} astrologer={astrologer} locale={locale} />
+          ))}
         </div>
 
         <div className="glass-panel mt-16 rounded-xl p-8">
@@ -69,20 +60,20 @@ export default async function AboutPage({
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {(isHi
               ? [
-                  "जन्म कुंडली विश्लेषण",
-                  "विवाह और अष्टकूट मिलान",
+                  "विवाह और कुंडली मिलान",
+                  "संतान और परिवार नियोजन",
                   "करियर और व्यापार मार्गदर्शन",
-                  "दशा और गोचर विश्लेषण",
-                  "उपाय और gemstone सुझाव",
-                  "स्वास्थ्य और पारिवारिक मामले",
+                  "नौकरी और करियर परिवर्तन",
+                  "भावनात्मक स्वास्थ्य",
+                  "रत्न, क्रिस्टल और रुद्राक्ष सलाह",
                 ]
               : [
-                  "Birth chart (Kundli) analysis",
-                  "Marriage & Ashtakoot matching",
+                  "Marriage & kundali matchmaking",
+                  "Children & family planning",
                   "Career & business guidance",
-                  "Dasha & transit analysis",
-                  "Remedies & gemstone suggestions",
-                  "Health & family matters",
+                  "Job and career transitions",
+                  "Emotional wellness",
+                  "Gemstone, crystal & Rudraksha advisory",
                 ]
             ).map((item) => (
               <li key={item} className="flex items-start gap-2 text-sm text-cream-muted">
@@ -93,6 +84,9 @@ export default async function AboutPage({
               </li>
             ))}
           </ul>
+          <p className="mt-6 text-sm text-cream-muted">
+            {isHi ? siteConfig.languagesHi.join(" · ") : siteConfig.languages.join(" · ")}
+          </p>
         </div>
       </div>
     </div>

@@ -12,13 +12,14 @@ export async function GET() {
     include: { service: true },
   });
 
-  const header = "Name,Phone,Service,Locale,Created At\n";
+  const header = "Name,Phone,Astrologer,Service,Locale,Created At\n";
   const rows = inquiries
     .map((inquiry) => {
       const created = inquiry.createdAt.toISOString();
       return [
         `"${inquiry.name.replace(/"/g, '""')}"`,
         `"${inquiry.phone.replace(/"/g, '""')}"`,
+        `"${(inquiry.astrologerName || "").replace(/"/g, '""')}"`,
         `"${inquiry.serviceName.replace(/"/g, '""')}"`,
         inquiry.locale,
         created,

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookingActions } from "@/components/BookingActions";
 import { PaymentSection } from "@/components/PaymentSection";
-import { schedule } from "@/lib/content";
+import { AstrologerCard } from "@/components/AstrologerCard";
 import {
   getAllServicesForSelect,
+  getAstrologers,
   getSiteSettingsWithFallback,
 } from "@/lib/config";
 import { formatInr } from "@/lib/format";
@@ -31,9 +32,10 @@ export default async function ConsultPage({
   const locale = loc as Locale;
   const isHi = locale === "hi";
 
-  const [settings, services] = await Promise.all([
+  const [settings, services, astrologers] = await Promise.all([
     getSiteSettingsWithFallback(),
     getAllServicesForSelect(),
+    getAstrologers(),
   ]);
 
   const paymentServices = services.map((service) => ({
@@ -54,6 +56,7 @@ export default async function ConsultPage({
         "जन्म समय (यदि अज्ञात हो तो अनुमानित)",
         "जन्म स्थान (शहर, राज्य)",
         "परामर्श की सेवा",
+        "पसंदीदा ज्योतिषी",
       ]
     : [
         "Full name",
@@ -61,9 +64,11 @@ export default async function ConsultPage({
         "Time of birth (approximate if unknown)",
         "Place of birth (city, state)",
         "Service for consultation",
+        "Preferred astrologer",
       ];
 
   const pricePreview = services.slice(0, 4);
+  const leadAstrologers = astrologers.filter((person) => person.slug !== "sahil");
 
   return (
     <div className="px-4 py-16 sm:px-6 sm:py-24">
@@ -73,33 +78,18 @@ export default async function ConsultPage({
         </h1>
         <p className="mt-4 text-lg text-cream-muted">
           {isHi
-            ? "Calendly पर सीधे स्लॉट बुक करें। सत्र Google Meet पर होते हैं।"
-            : "Book your slot directly on Calendly. Sessions are held on Google Meet."}
+            ? "ज्योतिषी चुनें और कैलेंडर पर स्लॉट बुक करें, या WhatsApp पर संपर्क करें।"
+            : "Choose an astrologer and book your slot on the calendar, or reach us on WhatsApp."}
         </p>
 
         <section className="mt-12">
           <h2 className="font-display text-2xl font-semibold text-cream">
-            {isHi ? "उपलब्ध समय (IST)" : "Available Hours (IST)"}
+            {isHi ? "ज्योतिषी चुनें" : "Choose an astrologer"}
           </h2>
-          <div className="glass-panel mt-6 overflow-x-auto rounded-xl">
-            <table className="w-full min-w-[480px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-gold-500/20 text-gold-500">
-                  <th className="p-4 font-medium">{isHi ? "दिन" : "Day"}</th>
-                  <th className="p-4 font-medium">{isHi ? "समय" : "Hours"}</th>
-                  <th className="p-4 font-medium">{isHi ? "प्रकार" : "Type"}</th>
-                </tr>
-              </thead>
-              <tbody className="text-cream-muted">
-                {schedule.map((row, i) => (
-                  <tr key={i} className="border-b border-gold-500/10 last:border-0">
-                    <td className="p-4">{isHi ? row.daysHi : row.daysEn}</td>
-                    <td className="p-4">{isHi ? row.hoursHi : row.hoursEn}</td>
-                    <td className="p-4">{isHi ? row.typesHi : row.typesEn}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
+            {leadAstrologers.map((astrologer) => (
+              <AstrologerCard key={astrologer.id} astrologer={astrologer} locale={locale} />
+            ))}
           </div>
         </section>
 
@@ -176,7 +166,9 @@ export default async function ConsultPage({
             href={localePath(locale, "/contact")}
             className="mt-4 inline-block text-sm text-gold-400 hover:underline"
           >
-            {isHi ? "या सेवा चुनकर WhatsApp पर संपर्क करें →" : "Or select a service on WhatsApp via the contact form →"}
+            {isHi
+              ? "या संपर्क फ़ॉर्म से ज्योतिषी और सेवा चुनें →"
+              : "Or choose an astrologer and service on the contact form →"}
           </Link>
         </section>
       </div>
