@@ -44,6 +44,25 @@ export async function getAllServicesForSelect() {
   });
 }
 
+export const astrologerPublicSelect = {
+  id: true,
+  slug: true,
+  nameEn: true,
+  nameHi: true,
+  titleEn: true,
+  titleHi: true,
+  photo: true,
+  photoMime: true,
+  calendlyUrl: true,
+  hoursEn: true,
+  hoursHi: true,
+  bioEn: true,
+  bioHi: true,
+  isTarot: true,
+  sortOrder: true,
+  active: true,
+} as const;
+
 export async function getAstrologers(options?: { tarotOnly?: boolean }) {
   return prisma.astrologer.findMany({
     where: {
@@ -51,7 +70,7 @@ export async function getAstrologers(options?: { tarotOnly?: boolean }) {
       ...(options?.tarotOnly ? { isTarot: true } : {}),
     },
     orderBy: { sortOrder: "asc" },
-    omit: { photoData: true },
+    select: astrologerPublicSelect,
   });
 }
 

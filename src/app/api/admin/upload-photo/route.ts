@@ -44,7 +44,7 @@ export async function POST(request: Request) {
       photoMime: mime === "image/jpg" ? "image/jpeg" : mime,
       photoData,
     },
-    omit: { photoData: true },
+    select: astrologerPublicSelect,
   });
 
   return NextResponse.json({ ok: true, astrologer, url: photo });
