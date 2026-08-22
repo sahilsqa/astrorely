@@ -9,6 +9,7 @@ import {
   getSiteSettingsWithFallback,
 } from "@/lib/config";
 import { formatInr } from "@/lib/format";
+import { isLeadAstrologer } from "@/lib/content";
 import { localePath } from "@/lib/i18n";
 import type { Locale } from "@/lib/site-config";
 
@@ -68,7 +69,7 @@ export default async function ConsultPage({
       ];
 
   const pricePreview = services.slice(0, 4);
-  const leadAstrologers = astrologers.filter((person) => person.slug !== "sahil");
+  const leadAstrologers = astrologers.filter((person) => isLeadAstrologer(person.slug));
 
   return (
     <div className="px-4 py-16 sm:px-6 sm:py-24">

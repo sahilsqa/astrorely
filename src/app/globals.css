@@ -72,6 +72,10 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id] {
+  scroll-margin-top: 7rem;
+}
+
 body {
   background: var(--color-cosmic-950);
   color: var(--color-cream);

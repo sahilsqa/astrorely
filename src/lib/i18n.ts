@@ -6,7 +6,7 @@ export const navLabels: Record<
 > = {
   en: {
     home: "Home",
-    about: "About",
+    about: "Astrologers",
     services: "Services",
     tarot: "Tarot",
     consult: "Consult",
@@ -14,7 +14,7 @@ export const navLabels: Record<
   },
   hi: {
     home: "होम",
-    about: "परिचय",
+    about: "ज्योतिषी",
     services: "सेवाएँ",
     tarot: "टैरो",
     consult: "परामर्श",

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Button, CallButton, WhatsAppButton } from "@/components/Button";
 import { ZodiacWheel } from "@/components/ZodiacWheel";
 import { AstrologerCard } from "@/components/AstrologerCard";
-import { astrologyExplainer, howItWorks, serviceCategories } from "@/lib/content";
+import { PractitionerChips } from "@/components/PractitionerChips";
+import { ServiceIcon } from "@/components/ServiceIcon";
+import { astrologyExplainer, howItWorks, isLeadAstrologer, serviceCategories } from "@/lib/content";
 import { getAstrologers } from "@/lib/config";
 import { localePath } from "@/lib/i18n";
 import { siteConfig, type Locale } from "@/lib/site-config";
@@ -31,7 +34,9 @@ export default async function HomePage({
   const { locale: loc } = await params;
   const locale = loc as Locale;
   const isHi = locale === "hi";
-  const astrologers = (await getAstrologers()).filter((person) => person.slug !== "sahil");
+  const astrologers = (await getAstrologers()).filter((person) =>
+    isLeadAstrologer(person.slug)
+  );
 
   return (
     <>
@@ -58,31 +63,147 @@ export default async function HomePage({
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-cream-muted">
               {isHi
-                ? "ग्रहों, नक्षत्रों और आपकी जन्म कुंडली के माध्यम से करियर, विवाह, स्वास्थ्य और जीवन के महत्वपूर्ण निर्णयों के लिए स्पष्ट मार्गदर्शन।"
-                : "Clear guidance on career, marriage, health, and life's turning points — through the planets, nakshatras, and your birth chart."}
+                ? "नवीन, नीशू और नितिन के साथ कुंडली, विवाह, करियर और टैरो पर स्पष्ट मार्गदर्शन।"
+                : "Clear guidance on kundli, marriage, career, and tarot — with Naveen, Nishu, and Nitin."}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <CallButton locale={locale} />
-              <WhatsAppButton locale={locale} />
-              <Button href={localePath(locale, "/contact")} variant="ghost">
-                {isHi ? "संदेश भेजें →" : "Send a message →"}
+              <Button href={localePath(locale, "/services")}>
+                {isHi ? "सेवाएँ देखें" : "Explore services"}
               </Button>
+              <Button href={localePath(locale, "/about")} variant="secondary">
+                {isHi ? "ज्योतिषी देखें" : "Meet the astrologers"}
+              </Button>
+              <CallButton locale={locale} />
             </div>
           </div>
 
           <div className="relative flex justify-center">
             <ZodiacWheel className="absolute h-72 w-72 opacity-40 sm:h-96 sm:w-96" />
-            <div className="glass-panel relative rounded-2xl p-8 text-center">
+            <div className="glass-panel relative w-full max-w-md rounded-2xl p-8 text-center">
               <p className="font-display text-2xl font-semibold text-cream">
-                {isHi ? "एस्ट्रो नवीन, नीशू और नितिन" : "Astro Naviin, Niishuu & Nitin"}
+                {isHi ? "एस्ट्रो नवीन, नीशू और नितिन" : "Astro Naveen, Nishu & Nitin"}
               </p>
               <p className="mt-1 text-sm text-cream-muted">
-                {isHi ? "AstroRely के मुख्य ज्योतिषी" : "Lead Astrologers at AstroRely"}
+                {isHi ? "AstroRely के मुख्य ज्योतिषी" : "Lead astrologers at AstroRely"}
               </p>
-              <p className="mt-3 text-sm text-cream-muted">
+              <div className="mt-6 flex items-end justify-center">
+                {["nishu", "naveen", "nitin"].map((slug) => {
+                  const person = astrologers.find((entry) => entry.slug === slug);
+                  if (!person) return null;
+                  const isLead = slug === "naveen";
+                  return (
+                    <Link
+                      key={person.slug}
+                      href={localePath(locale, `/astrologers/${person.slug}`)}
+                      className={`relative overflow-hidden rounded-full border-2 border-gold-500/40 bg-cosmic-800 ${
+                        isLead
+                          ? "z-10 h-24 w-24 -mx-1 sm:h-28 sm:w-28"
+                          : "h-16 w-16 sm:h-20 sm:w-20"
+                      }`}
+                      title={isHi ? person.nameHi : person.nameEn}
+                    >
+                      <Image
+                        src={person.photo}
+                        alt={isHi ? person.nameHi : person.nameEn}
+                        width={isLead ? 112 : 80}
+                        height={isLead ? 112 : 80}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </Link>
+                  );
+                })}
+              </div>
+              <p className="mt-4 text-sm text-cream-muted">
                 {isHi ? siteConfig.languagesHi.join(" · ") : siteConfig.languages.join(" · ")}
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-20 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-eyebrow">{isHi ? "टीम" : "The team"}</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold text-cream">
+                {isHi ? "हमारे ज्योतिषी" : "Meet our astrologers"}
+              </h2>
+              <p className="mt-2 text-cream-muted">
+                {isHi
+                  ? "फोटो, समय और विशेषज्ञता देखें — फिर सीधे बुक करें।"
+                  : "See photos, daily hours, and who to book for each service."}
+              </p>
+            </div>
+            <Link
+              href={localePath(locale, "/about")}
+              className="text-sm text-gold-400 hover:underline"
+            >
+              {isHi ? "पूरी टीम →" : "View full team →"}
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {astrologers.map((astrologer) => (
+              <AstrologerCard
+                key={astrologer.id}
+                astrologer={astrologer}
+                locale={locale}
+                featured={astrologer.slug === "naveen"}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-20 sm:px-6">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-eyebrow">{isHi ? "सेवाएँ" : "Services"}</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold text-cream">
+                {isHi ? "हम क्या देते हैं" : "What we offer"}
+              </h2>
+            </div>
+            <Link
+              href={localePath(locale, "/services")}
+              className="text-sm text-gold-400 hover:underline"
+            >
+              {isHi ? "सभी सेवाएँ देखें →" : "View all services →"}
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {serviceCategories.map((cat) => (
+              <article
+                key={cat.id}
+                className="glass-panel rounded-xl p-6 transition-colors hover:border-gold-500/40"
+              >
+                <ServiceIcon type={cat.icon} />
+                <h3 className="mt-4 font-display text-xl font-medium text-cream">
+                  {isHi ? cat.titleHi : cat.titleEn}
+                </h3>
+                <p className="text-subheading mt-1 text-sm">
+                  {isHi ? cat.subtitleHi : cat.subtitleEn}
+                </p>
+                <PractitionerChips value={cat.practitioners} locale={locale} />
+                <ul className="mt-4 space-y-2">
+                  {cat.items.slice(0, 3).map((item) => (
+                    <li
+                      key={item.slug}
+                      className="flex items-start gap-2 text-sm text-cream-muted"
+                    >
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold-500/60" />
+                      {isHi ? item.nameHi : item.nameEn}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={`${localePath(locale, "/services")}#${cat.id}`}
+                  className="mt-5 inline-block text-sm text-gold-400 hover:underline"
+                >
+                  {isHi ? "और देखें →" : "Explore →"}
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -112,77 +233,6 @@ export default async function HomePage({
                   {isHi ? point.descHi : point.descEn}
                 </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-4 py-20 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-display text-3xl font-semibold text-cream">
-              {isHi ? "हमारी सेवाएँ" : "Our Services"}
-            </h2>
-            <Link
-              href={localePath(locale, "/services")}
-              className="text-sm text-gold-400 hover:underline"
-            >
-              {isHi ? "सभी सेवाएँ देखें →" : "View all services →"}
-            </Link>
-          </div>
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {serviceCategories
-              .filter((cat) => cat.id !== "tarot")
-              .map((cat) => (
-              <div
-                key={cat.id}
-                className="glass-panel group rounded-xl p-6 transition-colors hover:border-gold-500/40"
-              >
-                <ServiceIcon type={cat.icon} />
-                <h3 className="mt-4 font-display text-xl font-medium text-cream">
-                  {isHi ? cat.titleHi : cat.titleEn}
-                </h3>
-                <p className="text-subheading mt-1 text-sm">
-                  {isHi ? cat.subtitleHi : cat.subtitleEn}
-                </p>
-                {cat.practitioners ? (
-                  <p className="mt-2 text-xs text-gold-400">{cat.practitioners}</p>
-                ) : null}
-                <ul className="mt-4 space-y-2">
-                  {cat.items.map((item) => (
-                    <li
-                      key={item.slug}
-                      className="flex items-start gap-2 text-sm text-cream-muted"
-                    >
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gold-500/60" />
-                      <span>
-                        {isHi ? item.nameHi : item.nameEn}
-                        {item.practitioners ? (
-                          <span className="block text-xs text-gold-400/80">{item.practitioners}</span>
-                        ) : null}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-4 py-20 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="font-display text-3xl font-semibold text-cream">
-            {isHi ? "हमारे ज्योतिषी" : "Our Astrologers"}
-          </h2>
-          <p className="mt-2 text-cream-muted">
-            {isHi
-              ? "ज्योतिषी चुनें और कैलेंडर या WhatsApp से बुक करें। समय IST में हैं।"
-              : "Choose an astrologer and book on the calendar or WhatsApp. Hours are in IST."}
-          </p>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {astrologers.map((astrologer) => (
-              <AstrologerCard key={astrologer.id} astrologer={astrologer} locale={locale} />
             ))}
           </div>
         </div>
@@ -228,23 +278,5 @@ export default async function HomePage({
         </div>
       </section>
     </>
-  );
-}
-
-function ServiceIcon({ type }: { type: string }) {
-  const symbols: Record<string, string> = {
-    career: "♄",
-    alignment: "♃",
-    marriage: "♀",
-    healing: "☽",
-    diagnostic: "☿",
-    gemstone: "◆",
-    health: "☽",
-    general: "☉",
-  };
-  return (
-    <span className="font-display text-4xl text-gold-400/90" aria-hidden>
-      {symbols[type] || "✦"}
-    </span>
   );
 }

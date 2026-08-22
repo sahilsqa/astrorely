@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { CalendlyButton } from "@/components/CalendlyButton";
 import { PaymentSection } from "@/components/PaymentSection";
 import { Button } from "@/components/Button";
-import { formatInr } from "@/lib/format";
+import { ServicesCatalog } from "@/components/ServicesCatalog";
 import {
+  getAstrologers,
   getServiceCategoriesWithServices,
   getSiteSettingsWithFallback,
 } from "@/lib/config";
+import { isLeadAstrologer } from "@/lib/content";
 import { localePath } from "@/lib/i18n";
 import type { Locale } from "@/lib/site-config";
 
@@ -34,9 +35,10 @@ export default async function ServicesPage({
   const locale = loc as Locale;
   const isHi = locale === "hi";
 
-  const [categories, settings] = await Promise.all([
+  const [categories, settings, astrologers] = await Promise.all([
     getServiceCategoriesWithServices(),
     getSiteSettingsWithFallback(),
+    getAstrologers(),
   ]);
 
   const paymentServices = categories.flatMap((category) =>
@@ -47,6 +49,14 @@ export default async function ServicesPage({
       priceInr: service.priceInr,
     }))
   );
+
+  const catalogAstrologers = astrologers
+    .filter((person) => isLeadAstrologer(person.slug))
+    .map((person) => ({
+      slug: person.slug,
+      nameEn: person.nameEn,
+      nameHi: person.nameHi,
+    }));
 
   return (
     <div className="px-4 py-16 sm:px-6 sm:py-24">
@@ -59,61 +69,17 @@ export default async function ServicesPage({
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-cream-muted">
           {isHi
-            ? "ज्योतिषी और सेवा चुनें, कैलेंडर पर बुक करें या UPI से भुगतान करें।"
-            : "Choose an astrologer and service, book on the calendar, or pay via UPI."}
+            ? "ज्योतिषी के अनुसार फ़िल्टर करें, सेवा चुनें, और कैलेंडर या UPI से आगे बढ़ें।"
+            : "Filter by astrologer, pick a service, then book on the calendar or pay via UPI."}
         </p>
 
-        <div className="mt-16 space-y-16">
-          {categories.map((cat, index) => (
-            <section key={cat.id} id={cat.id}>
-              <div className="flex items-baseline gap-4">
-                <span className="font-display text-3xl font-bold text-gold-500/25">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h2 className="font-display text-2xl font-semibold text-cream">
-                    {isHi ? cat.titleHi : cat.titleEn}
-                  </h2>
-                  <p className="text-subheading mt-1 text-sm">
-                    {isHi ? cat.subtitleHi : cat.subtitleEn}
-                  </p>
-                  {cat.practitioners ? (
-                    <p className="mt-1 text-xs text-gold-400">{cat.practitioners}</p>
-                  ) : null}
-                </div>
-              </div>
-
-              <div className="mt-8 space-y-4">
-                {cat.services.map((item) => (
-                  <div key={item.id} className="glass-panel rounded-xl p-5">
-                    <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div className="min-w-0 flex-1">
-                        <h3 className="font-display text-lg font-medium text-cream">
-                          {isHi ? item.nameHi : item.nameEn}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-cream-muted">
-                          {isHi ? item.descHi : item.descEn}
-                        </p>
-                        {item.practitioners ? (
-                          <p className="mt-2 text-xs text-gold-400">{item.practitioners}</p>
-                        ) : null}
-                      </div>
-                      <div className="flex shrink-0 flex-col items-end gap-3">
-                        <p className="font-display text-xl font-semibold text-gold-400">
-                          {formatInr(item.priceInr)}
-                        </p>
-                        <CalendlyButton
-                          url={settings.defaultCalendlyUrl}
-                          label={isHi ? "बुक करें" : "Book"}
-                          variant="secondary"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          ))}
+        <div className="mt-12">
+          <ServicesCatalog
+            locale={locale}
+            categories={categories}
+            astrologers={catalogAstrologers}
+            calendlyUrl={settings.defaultCalendlyUrl}
+          />
         </div>
 
         <div className="glass-panel mt-20 rounded-2xl p-8 text-center">
@@ -126,10 +92,9 @@ export default async function ServicesPage({
               : "Book on the calendar, pay via UPI QR, or select a service and reach us on WhatsApp."}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <CalendlyButton
-              url={settings.defaultCalendlyUrl}
-              label={isHi ? "कैलेंडर पर बुक करें" : "Book on calendar"}
-            />
+            <Button href={localePath(locale, "/consult")}>
+              {isHi ? "परामर्श बुक करें" : "Book a consultation"}
+            </Button>
             <PaymentSection
               locale={locale}
               services={paymentServices}

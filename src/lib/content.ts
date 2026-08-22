@@ -29,7 +29,7 @@ export const serviceCategories: ServiceCategoryData[] = [
     titleHi: "विवाह और संतान ज्योतिष",
     subtitleEn: "Kundali matchmaking, marriage, and family guidance",
     subtitleHi: "कुंडली मिलान, विवाह और परिवार मार्गदर्शन",
-    practitioners: "Naviin, Niishuu, Nitin",
+    practitioners: "Naveen, Nishu, Nitin",
     items: [
       {
         slug: "kundali-matchmaking-consultation",
@@ -72,7 +72,7 @@ export const serviceCategories: ServiceCategoryData[] = [
     titleHi: "करियर और व्यापार ज्योतिष",
     subtitleEn: "Job, business, and finance guidance",
     subtitleHi: "नौकरी, व्यापार और वित्त मार्गदर्शन",
-    practitioners: "Naviin, Niishuu, Nitin",
+    practitioners: "Naveen, Nishu, Nitin",
     items: [
       {
         slug: "career-consultation",
@@ -115,7 +115,7 @@ export const serviceCategories: ServiceCategoryData[] = [
         descEn: "Chart-informed guidance to align your skills, values, and professional path.",
         descHi: "कौशल, मूल्यों और करियर दिशा को सामंजस्य में लाने के लिए कुंडली-आधारित मार्गदर्शन।",
         priceInr: 501,
-        practitioners: "Naviin, Sahil",
+        practitioners: "Naveen, Sahil",
       },
       {
         slug: "job-guidance",
@@ -124,7 +124,7 @@ export const serviceCategories: ServiceCategoryData[] = [
         descEn: "Support through job changes, gaps, and uncertainty.",
         descHi: "नौकरी बदलाव, अंतराल और अनिश्चितता में सहायता।",
         priceInr: 501,
-        practitioners: "Naviin, Sahil",
+        practitioners: "Naveen, Sahil",
       },
       {
         slug: "it-tech-career-guidance",
@@ -152,7 +152,7 @@ export const serviceCategories: ServiceCategoryData[] = [
         descEn: "Private, 1-on-1 wellness and stress-management counselling.",
         descHi: "निजी, एक-से-एक स्वास्थ्य और तनाव प्रबंधन परामर्श।",
         priceInr: 751,
-        practitioners: "Naviin, Niishuu",
+        practitioners: "Naveen, Nishu",
       },
       {
         slug: "emotional-wellness-support",
@@ -161,7 +161,7 @@ export const serviceCategories: ServiceCategoryData[] = [
         descEn: "Emotional guidance for breakups, divorce, or personal grief.",
         descHi: "ब्रेकअप, तलाक या व्यक्तिगत शोक में भावनात्मक मार्गदर्शन।",
         priceInr: 751,
-        practitioners: "Naviin, Niishuu",
+        practitioners: "Naveen, Nishu",
       },
     ],
   },
@@ -172,7 +172,7 @@ export const serviceCategories: ServiceCategoryData[] = [
     titleHi: "AstroRely Certified Gemstone Advisory",
     subtitleEn: "Chart-specific remedies",
     subtitleHi: "कुंडली-विशिष्ट उपाय",
-    practitioners: "Naviin, Niishuu, Nitin",
+    practitioners: "Naveen, Nishu, Nitin",
     items: [
       {
         slug: "chart-specific-gemstone-recommendation",
@@ -191,6 +191,7 @@ export const serviceCategories: ServiceCategoryData[] = [
     titleHi: "टैरो",
     subtitleEn: "Book a tarot reading",
     subtitleHi: "टैरो रीडिंग बुक करें",
+    practitioners: "Naveen, Nishu, Nitin",
     items: [
       {
         slug: "tarot-reading",
@@ -293,35 +294,37 @@ export const aboutIntro: Record<Locale, string[]> = {
   ],
 };
 
+export const LEAD_ASTROLOGER_SLUGS = ["naveen", "nishu", "nitin"] as const;
+
 export const astrologerProfiles = [
   {
     slug: "naveen",
-    nameEn: "Astro Naviin",
+    nameEn: "Astro Naveen",
     nameHi: "एस्ट्रो नवीन",
     titleEn: "Lead Vedic Astrologer",
     titleHi: "मुख्य वैदिक ज्योतिषी",
-    photo: "/astrologer-placeholder.svg",
+    photo: "/astrologers/naveen.jpg",
     calendlyUrl: "https://calendly.com/astrorely/consultation",
     isTarot: true,
     sortOrder: 0,
-    hoursEn: "",
-    hoursHi: "",
+    hoursEn: "8:00 AM – 2:00 PM · 4:00 PM – 10:00 PM (IST, every day)",
+    hoursHi: "सुबह 8:00 – दोपहर 2:00 · शाम 4:00 – रात 10:00 (IST, प्रतिदिन)",
     bioEn:
       "He specializes in Kundali matchmaking, marriage counseling and career or business astrology. He also provides job guidance, career alignment counseling, personal healing, and stress management support.",
     bioHi:
       "वे कुंडली मिलान, विवाह परामर्श और करियर या व्यापार ज्योतिष में विशेषज्ञ हैं। वे नौकरी मार्गदर्शन, करियर संरेखण परामर्श, व्यक्तिगत उपचार और तनाव प्रबंधन भी देते हैं।",
   },
   {
-    slug: "niishuu",
-    nameEn: "Astro Niishuu",
+    slug: "nishu",
+    nameEn: "Astro Nishu",
     nameHi: "एस्ट्रो नीशू",
     titleEn: "Vedic Astrologer",
     titleHi: "वैदिक ज्योतिषी",
-    photo: "/astrologers/niishuu.jpg",
+    photo: "/astrologers/nishu.jpg",
     calendlyUrl: "https://calendly.com/astrorely/consultation",
     isTarot: true,
     sortOrder: 1,
-    hoursEn: "11:00 AM – 2:00 PM · 4:00 PM – 6:00 PM · 9:00 PM – 11:00 PM (IST, everyday)",
+    hoursEn: "11:00 AM – 2:00 PM · 4:00 PM – 6:00 PM · 9:00 PM – 11:00 PM (IST, every day)",
     hoursHi: "सुबह 11:00 – दोपहर 2:00 · शाम 4:00 – 6:00 · रात 9:00 – 11:00 (IST, प्रतिदिन)",
     bioEn:
       "She delivers expert astrology for marriage Kundalis, matchmaking, progeny planning, and relationship counseling. Her sessions combine sharp planetary insights for family harmony with personal mental healing support.",
@@ -338,8 +341,8 @@ export const astrologerProfiles = [
     calendlyUrl: "https://calendly.com/astrorely/consultation",
     isTarot: true,
     sortOrder: 2,
-    hoursEn: "9:00 AM – 10:00 AM and 9:00 PM – 10:00 PM (IST, everyday)",
-    hoursHi: "सुबह 9:00 – 10:00 और रात 9:00 – 10:00 (IST, प्रतिदिन)",
+    hoursEn: "9:00 AM – 10:00 AM · 9:00 PM – 10:00 PM (IST, every day)",
+    hoursHi: "सुबह 9:00 – 10:00 · रात 9:00 – 10:00 (IST, प्रतिदिन)",
     bioEn:
       "He offers focused astrology in career development, business consulting, and Kundali matchmaking, combining job guidance with personal healing for overall well-being.",
     bioHi:
@@ -361,3 +364,68 @@ export const astrologerProfiles = [
     bioHi: "करियर संरेखण, नौकरी मार्गदर्शन, और IT एवं टेक करियर परामर्श।",
   },
 ];
+
+export function isLeadAstrologer(slug: string) {
+  return (LEAD_ASTROLOGER_SLUGS as readonly string[]).includes(slug);
+}
+
+export function parsePractitioners(value?: string | null): string[] {
+  return (value ?? "")
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+export function practitionerToSlug(name: string): string {
+  const normalized = name.replace(/^astro\s+/i, "").trim().toLowerCase();
+  if (normalized === "naviin") return "naveen";
+  if (normalized === "niishuu") return "nishu";
+  return normalized;
+}
+
+export function hourSlots(hours?: string | null): string[] {
+  if (!hours) return [];
+  return hours
+    .replace(/\s*\(IST.*$/i, "")
+    .split("·")
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+export type OfferedService = {
+  categoryId: string;
+  categoryTitleEn: string;
+  categoryTitleHi: string;
+  slug: string;
+  nameEn: string;
+  nameHi: string;
+  descEn: string;
+  descHi: string;
+  priceInr: number;
+};
+
+export function servicesForAstrologerSlug(slug: string): OfferedService[] {
+  const results: OfferedService[] = [];
+
+  for (const category of serviceCategories) {
+    for (const item of category.items) {
+      const who = item.practitioners || category.practitioners || "";
+      const slugs = parsePractitioners(who).map(practitionerToSlug);
+      if (slugs.includes(slug)) {
+        results.push({
+          categoryId: category.id,
+          categoryTitleEn: category.titleEn,
+          categoryTitleHi: category.titleHi,
+          slug: item.slug,
+          nameEn: item.nameEn,
+          nameHi: item.nameHi,
+          descEn: item.descEn,
+          descHi: item.descHi,
+          priceInr: item.priceInr,
+        });
+      }
+    }
+  }
+
+  return results;
+}

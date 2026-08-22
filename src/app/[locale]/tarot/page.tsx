@@ -18,8 +18,8 @@ export async function generateMetadata({
     title: locale === "hi" ? "टैरो" : "Tarot",
     description:
       locale === "hi"
-        ? "Astro Naviin, Niishuu और Nitin के साथ टैरो रीडिंग बुक करें।"
-        : "Book a tarot reading with Astro Naviin, Niishuu, or Nitin.",
+        ? "Astro Naveen, Nishu और Nitin के साथ टैरो रीडिंग बुक करें।"
+        : "Book a tarot reading with Astro Naveen, Nishu, or Nitin.",
   };
 }
 

@@ -54,6 +54,11 @@ export async function getAstrologers(options?: { tarotOnly?: boolean }) {
   });
 }
 
+export async function getLeadAstrologers() {
+  const people = await getAstrologers();
+  return people.filter((person) => person.slug !== "sahil");
+}
+
 export async function getPublicConfig() {
   const [settings, categories, astrologers] = await Promise.all([
     getSiteSettings(),

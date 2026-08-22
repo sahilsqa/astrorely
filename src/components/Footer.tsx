@@ -34,12 +34,17 @@ export function Footer({ locale }: FooterProps) {
             <ul className="space-y-2 text-sm text-cream-muted">
               <li>
                 <Link href={localePath(locale, "/about")} className="hover:text-gold-400">
-                  {isHi ? "परिचय" : "About"}
+                  {isHi ? "ज्योतिषी" : "Astrologers"}
                 </Link>
               </li>
               <li>
                 <Link href={localePath(locale, "/services")} className="hover:text-gold-400">
                   {isHi ? "सेवाएँ" : "Services"}
+                </Link>
+              </li>
+              <li>
+                <Link href={localePath(locale, "/tarot")} className="hover:text-gold-400">
+                  {isHi ? "टैरो" : "Tarot"}
                 </Link>
               </li>
               <li>
