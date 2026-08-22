@@ -18,13 +18,24 @@ interface DashboardData {
 
 export default function AdminDashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     fetch("/api/admin/dashboard")
-      .then((res) => res.json())
-      .then(setData)
-      .catch(console.error);
+      .then(async (res) => {
+        const payload = await res.json();
+        if (!payload || !Array.isArray(payload.recentInquiries)) {
+          setError(payload?.error || "Failed to load dashboard.");
+          return;
+        }
+        setData(payload);
+      })
+      .catch(() => setError("Failed to load dashboard."));
   }, []);
+
+  if (error) {
+    return <p className="text-amber-300">{error}</p>;
+  }
 
   if (!data) {
     return <p className="text-slate-400">Loading dashboard…</p>;

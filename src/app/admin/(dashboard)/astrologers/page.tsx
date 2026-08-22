@@ -42,8 +42,19 @@ export default function AdminAstrologersPage() {
   const [message, setMessage] = useState("");
 
   async function load() {
-    const res = await fetch("/api/admin/astrologers");
-    setAstrologers(await res.json());
+    try {
+      const res = await fetch("/api/admin/astrologers");
+      const payload = await res.json();
+      if (!Array.isArray(payload)) {
+        setMessage(payload?.error || "Failed to load astrologers.");
+        setAstrologers([]);
+        return;
+      }
+      setAstrologers(payload);
+    } catch {
+      setMessage("Failed to load astrologers.");
+      setAstrologers([]);
+    }
   }
 
   useEffect(() => {

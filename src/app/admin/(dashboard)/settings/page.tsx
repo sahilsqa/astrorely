@@ -23,7 +23,9 @@ export default function AdminSettingsPage() {
   useEffect(() => {
     fetch("/api/admin/settings")
       .then((res) => res.json())
-      .then(setSettings);
+      .then((payload) => {
+        if (payload && typeof payload.phone === "string") setSettings(payload);
+      });
   }, []);
 
   async function save(e: React.FormEvent) {

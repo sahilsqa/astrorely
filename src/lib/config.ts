@@ -187,46 +187,37 @@ function normalizeAstrologer(row: {
   };
 }
 
-async function queryAstrologers(): Promise<PublicAstrologer[]> {
-  try {
-    const rows = await prisma.astrologer.findMany({
-      orderBy: { sortOrder: "asc" },
-      select: astrologerPublicSelect,
-    });
-    return rows.map(normalizeAstrologer);
-  } catch (error) {
-    console.error("Prisma astrologer findMany failed, using SQL:", error);
-    const rows = await prisma.$queryRaw<
-      Array<{
-        id: string;
-        slug: string;
-        nameEn: string;
-        nameHi: string;
-        titleEn: string;
-        titleHi: string;
-        photo: string;
-        calendlyUrl: string;
-        hoursEn: string | null;
-        hoursHi: string | null;
-        bioEn: string | null;
-        bioHi: string | null;
-        isTarot: unknown;
-        sortOrder: unknown;
-        active: unknown;
-      }>
-    >`
-      SELECT id, slug, nameEn, nameHi, titleEn, titleHi, photo, calendlyUrl,
-             hoursEn, hoursHi, bioEn, bioHi, isTarot, sortOrder, active
-      FROM Astrologer
-      ORDER BY sortOrder ASC
-    `;
-    return rows.map(normalizeAstrologer);
-  }
+type AstrologerSqlRow = {
+  id: string;
+  slug: string;
+  nameEn: string;
+  nameHi: string;
+  titleEn: string;
+  titleHi: string;
+  photo: string;
+  calendlyUrl: string;
+  hoursEn: string | null;
+  hoursHi: string | null;
+  bioEn: string | null;
+  bioHi: string | null;
+  isTarot: unknown;
+  sortOrder: unknown;
+  active: unknown;
+};
+
+export async function listAllAstrologers(): Promise<PublicAstrologer[]> {
+  const rows = await prisma.$queryRaw<AstrologerSqlRow[]>`
+    SELECT id, slug, nameEn, nameHi, titleEn, titleHi, photo, calendlyUrl,
+           hoursEn, hoursHi, bioEn, bioHi, isTarot, sortOrder, active
+    FROM Astrologer
+    ORDER BY sortOrder ASC
+  `;
+  return rows.map(normalizeAstrologer);
 }
 
 export async function getAstrologers(options?: { tarotOnly?: boolean }) {
   try {
-    const people = (await queryAstrologers()).filter((person) => person.active);
+    const people = (await listAllAstrologers()).filter((person) => person.active);
     return options?.tarotOnly ? people.filter((person) => person.isTarot) : people;
   } catch (error) {
     console.error("Astrologer query failed, using catalog fallback:", error);

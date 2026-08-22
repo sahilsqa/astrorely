@@ -19,7 +19,10 @@ export default function AdminServicesPage() {
   useEffect(() => {
     fetch("/api/admin/services")
       .then((res) => res.json())
-      .then(setServices);
+      .then((payload) => {
+        if (Array.isArray(payload)) setServices(payload);
+        else setMessage(payload?.error || "Failed to load services.");
+      });
   }, []);
 
   function updateService(id: string, patch: Partial<ServiceRow>) {

@@ -19,7 +19,9 @@ export default function AdminInquiriesPage() {
   useEffect(() => {
     fetch("/api/contact")
       .then((res) => res.json())
-      .then(setInquiries)
+      .then((payload) => {
+        if (Array.isArray(payload)) setInquiries(payload);
+      })
       .finally(() => setLoading(false));
   }, []);
 

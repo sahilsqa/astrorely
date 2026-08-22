@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { listAllAstrologers } from "@/lib/config";
 import { prisma } from "@/lib/db";
 
 export async function GET() {
@@ -7,21 +8,40 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const [inquiryCount, serviceCount, astrologerCount] = await Promise.all([
-    prisma.inquiry.count(),
-    prisma.service.count({ where: { active: true } }),
-    prisma.astrologer.count({ where: { active: true } }),
-  ]);
+  try {
+    const [inquiryCount, serviceCount, recentInquiries] = await Promise.all([
+      prisma.inquiry.count(),
+      prisma.service.count({ where: { active: true } }),
+      prisma.inquiry.findMany({
+        orderBy: { createdAt: "desc" },
+        take: 5,
+      }),
+    ]);
 
-  const recentInquiries = await prisma.inquiry.findMany({
-    orderBy: { createdAt: "desc" },
-    take: 5,
-  });
+    let astrologerCount = 0;
+    try {
+      astrologerCount = (await listAllAstrologers()).filter((person) => person.active).length;
+    } catch (error) {
+      console.error("Admin astrologer count failed:", error);
+    }
 
-  return NextResponse.json({
-    inquiryCount,
-    serviceCount,
-    astrologerCount,
-    recentInquiries,
-  });
+    return NextResponse.json({
+      inquiryCount,
+      serviceCount,
+      astrologerCount,
+      recentInquiries,
+    });
+  } catch (error) {
+    console.error("Admin dashboard failed:", error);
+    return NextResponse.json(
+      {
+        inquiryCount: 0,
+        serviceCount: 0,
+        astrologerCount: 0,
+        recentInquiries: [],
+        error: "Failed to load dashboard",
+      },
+      { status: 500 }
+    );
+  }
 }

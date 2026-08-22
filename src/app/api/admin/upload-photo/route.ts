@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
-import { astrologerPublicSelect } from "@/lib/config";
-import { prisma } from "@/lib/db";
+import { listAllAstrologers } from "@/lib/config";
+import { saveAstrologerPhoto } from "@/lib/astrologer-photos";
 
 const MAX_BYTES = 6 * 1024 * 1024;
 const ALLOWED = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
@@ -30,29 +30,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Use a JPG, PNG, or WebP image" }, { status: 400 });
   }
 
-  const existing = await prisma.astrologer.findUnique({
-    where: { slug },
-    select: { id: true },
-  });
+  const existing = (await listAllAstrologers()).find((person) => person.slug === slug);
   if (!existing) {
     return NextResponse.json({ error: "Astrologer not found" }, { status: 404 });
   }
 
-  const photoData = Buffer.from(await file.arrayBuffer());
+  const photoData = new Uint8Array(await file.arrayBuffer());
   const photo = `/api/media/${slug}?v=${Date.now()}`;
+  const photoMime = mime === "image/jpg" ? "image/jpeg" : mime;
 
   try {
-    const astrologer = await prisma.astrologer.update({
-      where: { slug },
-      data: {
-        photo,
-        photoMime: mime === "image/jpg" ? "image/jpeg" : mime,
-        photoData,
-      },
-      select: astrologerPublicSelect,
-    });
-
-    return NextResponse.json({ ok: true, astrologer, url: photo });
+    await saveAstrologerPhoto(slug, photoMime, photoData, photo);
+    return NextResponse.json({ ok: true, url: photo });
   } catch (error) {
     console.error("Astrologer photo upload failed:", error);
     return NextResponse.json(

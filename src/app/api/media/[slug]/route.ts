@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/db";
+import { readAstrologerPhoto } from "@/lib/astrologer-photos";
 
 export async function GET(
   _request: Request,
@@ -8,16 +8,13 @@ export async function GET(
   const { slug } = await params;
 
   try {
-    const astrologer = await prisma.astrologer.findUnique({
-      where: { slug },
-      select: { photoData: true, photoMime: true, photo: true },
-    });
-
-    if (!astrologer?.photoData || astrologer.photoData.length === 0) {
+    const astrologer = await readAstrologerPhoto(slug);
+    const photoData = astrologer?.photoData;
+    if (!photoData || photoData.length === 0) {
       return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
 
-    return new NextResponse(new Uint8Array(astrologer.photoData), {
+    return new NextResponse(new Uint8Array(photoData), {
       headers: {
         "Content-Type": astrologer.photoMime || "image/jpeg",
         "Cache-Control": "public, max-age=60, must-revalidate",
