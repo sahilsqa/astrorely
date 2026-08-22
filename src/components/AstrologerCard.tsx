@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CalendlyButton } from "@/components/CalendlyButton";
+import { AstrologerPhoto } from "@/components/AstrologerPhoto";
 import { hourSlots, isLeadAstrologer } from "@/lib/content";
 import { localePath } from "@/lib/i18n";
 import type { Locale } from "@/lib/site-config";
@@ -51,7 +51,7 @@ export function AstrologerCard({
       ) : null}
       <Link href={isLead ? profileHref : localePath(locale, "/about")} className="block">
         <div className="mx-auto h-36 w-36 overflow-hidden rounded-full border border-gold-500/20 bg-cosmic-900">
-          <Image
+          <AstrologerPhoto
             src={astrologer.photo}
             alt={isHi ? astrologer.nameHi : astrologer.nameEn}
             width={144}

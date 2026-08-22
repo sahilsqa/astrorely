@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Button, CallButton, WhatsAppButton } from "@/components/Button";
 import { ZodiacWheel } from "@/components/ZodiacWheel";
 import { AstrologerCard } from "@/components/AstrologerCard";
+import { AstrologerPhoto } from "@/components/AstrologerPhoto";
 import { PractitionerChips } from "@/components/PractitionerChips";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { astrologyExplainer, howItWorks, isLeadAstrologer, serviceCategories } from "@/lib/content";
 import { getAstrologers } from "@/lib/config";
 import { localePath } from "@/lib/i18n";
 import { siteConfig, type Locale } from "@/lib/site-config";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -102,7 +104,7 @@ export default async function HomePage({
                       }`}
                       title={isHi ? person.nameHi : person.nameEn}
                     >
-                      <Image
+                      <AstrologerPhoto
                         src={person.photo}
                         alt={isHi ? person.nameHi : person.nameEn}
                         width={isLead ? 112 : 80}

@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 
+const withoutPhotoData = { photoData: true } as const;
+
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -9,6 +11,7 @@ export async function GET() {
 
   const astrologers = await prisma.astrologer.findMany({
     orderBy: { sortOrder: "asc" },
+    omit: withoutPhotoData,
   });
 
   return NextResponse.json(astrologers);
@@ -38,6 +41,7 @@ export async function POST(request: Request) {
       sortOrder: Number(body.sortOrder) || 0,
       active: body.active !== false,
     },
+    omit: withoutPhotoData,
   });
 
   return NextResponse.json(astrologer);
@@ -71,6 +75,7 @@ export async function PUT(request: Request) {
       sortOrder: Number(body.sortOrder) || 0,
       active: Boolean(body.active),
     },
+    omit: withoutPhotoData,
   });
 
   return NextResponse.json(astrologer);

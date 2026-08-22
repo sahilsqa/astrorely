@@ -5,6 +5,8 @@ import { Header } from "@/components/Header";
 import { MobileCTA } from "@/components/MobileCTA";
 import { siteConfig, type Locale } from "@/lib/site-config";
 
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return siteConfig.locales.map((locale) => ({ locale }));
 }

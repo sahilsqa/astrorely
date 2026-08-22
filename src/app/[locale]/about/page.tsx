@@ -4,6 +4,8 @@ import { getAstrologers } from "@/lib/config";
 import { AstrologerCard } from "@/components/AstrologerCard";
 import { siteConfig, type Locale } from "@/lib/site-config";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   params,
 }: {

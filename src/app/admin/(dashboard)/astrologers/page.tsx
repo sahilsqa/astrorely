@@ -61,6 +61,24 @@ export default function AdminAstrologersPage() {
     if (res.ok) load();
   }
 
+  async function uploadPhoto(index: number, slug: string, file?: File) {
+    if (!file) return;
+    const formData = new FormData();
+    formData.append("slug", slug);
+    formData.append("file", file);
+    const res = await fetch("/api/admin/upload-photo", {
+      method: "POST",
+      body: formData,
+    });
+    const result = await res.json();
+    if (!res.ok) {
+      setMessage(result.error || "Photo upload failed.");
+      return;
+    }
+    update(setAstrologers, index, { photo: result.url });
+    setMessage("Photo uploaded.");
+  }
+
   async function remove(id: string) {
     if (!confirm("Delete this astrologer?")) return;
     const res = await fetch(`/api/admin/astrologers?id=${id}`, { method: "DELETE" });
@@ -73,7 +91,7 @@ export default function AdminAstrologersPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-2xl font-semibold">Astrologers</h2>
-          <p className="text-sm text-slate-400">Manage team profiles and Calendly booking links.</p>
+          <p className="text-sm text-slate-400">Manage team profiles, photos, hours, and booking links.</p>
         </div>
         <button
           onClick={() =>
@@ -93,7 +111,27 @@ export default function AdminAstrologersPage() {
           <div key={astrologer.id || `new-${index}`} className="rounded-xl border border-slate-800 bg-slate-900/50 p-5">
             <div className="grid gap-3 sm:grid-cols-2">
               <Input label="Slug" value={astrologer.slug} onChange={(v) => update(setAstrologers, index, { slug: v })} />
-              <Input label="Photo URL" value={astrologer.photo} onChange={(v) => update(setAstrologers, index, { photo: v })} />
+              <label className="block space-y-1">
+                <span className="text-xs text-slate-400">Photo</span>
+                {astrologer.photo ? (
+                  <img
+                    src={astrologer.photo}
+                    alt={astrologer.nameEn || astrologer.slug}
+                    className="h-24 w-24 rounded-lg object-cover object-top"
+                  />
+                ) : null}
+                {astrologer.id ? (
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    className="block w-full text-xs text-slate-300"
+                    onChange={(e) => uploadPhoto(index, astrologer.slug, e.target.files?.[0])}
+                  />
+                ) : (
+                  <p className="text-xs text-slate-500">Save the astrologer first, then upload a photo.</p>
+                )}
+              </label>
+              <Input label="Photo URL" value={astrologer.photo} onChange={(v) => update(setAstrologers, index, { photo: v })} className="sm:col-span-2" />
               <Input label="Name (EN)" value={astrologer.nameEn} onChange={(v) => update(setAstrologers, index, { nameEn: v })} />
               <Input label="Name (HI)" value={astrologer.nameHi} onChange={(v) => update(setAstrologers, index, { nameHi: v })} />
               <Input label="Title (EN)" value={astrologer.titleEn} onChange={(v) => update(setAstrologers, index, { titleEn: v })} />

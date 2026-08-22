@@ -13,6 +13,8 @@ import { isLeadAstrologer } from "@/lib/content";
 import { localePath } from "@/lib/i18n";
 import type { Locale } from "@/lib/site-config";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   params,
 }: {

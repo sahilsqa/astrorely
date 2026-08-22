@@ -57,6 +57,8 @@ model Astrologer {
   titleEn     String
   titleHi     String
   photo       String
+  photoMime   String  @default("image/jpeg")
+  photoData   Bytes?
   calendlyUrl String
   hoursEn     String  @default("")
   hoursHi     String  @default("")

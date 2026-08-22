@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendlyButton } from "@/components/CalendlyButton";
 import { Button } from "@/components/Button";
+import { AstrologerPhoto } from "@/components/AstrologerPhoto";
 import {
   astrologerProfiles,
   hourSlots,
@@ -14,6 +14,8 @@ import { getAstrologers, getSiteSettingsWithFallback } from "@/lib/config";
 import { formatInr } from "@/lib/format";
 import { localePath } from "@/lib/i18n";
 import { siteConfig, type Locale } from "@/lib/site-config";
+
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return siteConfig.locales.flatMap((locale) =>
@@ -77,7 +79,7 @@ export default async function AstrologerProfilePage({
         <div className="mt-8 grid gap-10 md:grid-cols-[220px_1fr] md:items-start">
           <div className="mx-auto md:mx-0">
             <div className="h-52 w-52 overflow-hidden rounded-2xl border border-gold-500/25 bg-cosmic-900">
-              <Image
+              <AstrologerPhoto
                 src={astrologer.photo}
                 alt={isHi ? astrologer.nameHi : astrologer.nameEn}
                 width={208}

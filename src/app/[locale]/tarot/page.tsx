@@ -6,6 +6,8 @@ import { formatInr } from "@/lib/format";
 import { localePath } from "@/lib/i18n";
 import type { Locale } from "@/lib/site-config";
 
+export const dynamic = "force-dynamic";
+
 const TAROT_PRICE = 499;
 
 export async function generateMetadata({

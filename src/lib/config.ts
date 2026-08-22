@@ -51,6 +51,7 @@ export async function getAstrologers(options?: { tarotOnly?: boolean }) {
       ...(options?.tarotOnly ? { isTarot: true } : {}),
     },
     orderBy: { sortOrder: "asc" },
+    omit: { photoData: true },
   });
 }
 
