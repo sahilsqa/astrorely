@@ -30,7 +30,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Use a JPG, PNG, or WebP image" }, { status: 400 });
   }
 
-  const existing = await prisma.astrologer.findUnique({ where: { slug } });
+  const existing = await prisma.astrologer.findUnique({
+    where: { slug },
+    select: { id: true },
+  });
   if (!existing) {
     return NextResponse.json({ error: "Astrologer not found" }, { status: 404 });
   }
