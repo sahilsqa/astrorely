@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
-import { listAllAstrologers } from "@/lib/config";
+import { ensureAstrologersCatalog } from "@/lib/ensure-astrologers";
 import { prisma } from "@/lib/db";
 
 export async function GET() {
@@ -20,7 +20,7 @@ export async function GET() {
 
     let astrologerCount = 0;
     try {
-      astrologerCount = (await listAllAstrologers()).filter((person) => person.active).length;
+      astrologerCount = (await ensureAstrologersCatalog()).filter((person) => person.active).length;
     } catch (error) {
       console.error("Admin astrologer count failed:", error);
     }

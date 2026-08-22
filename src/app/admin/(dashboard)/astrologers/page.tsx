@@ -51,6 +51,9 @@ export default function AdminAstrologersPage() {
         return;
       }
       setAstrologers(payload);
+      if (payload.length === 0) {
+        setMessage("No astrologers found. Refresh this page to load Naveen, Nishu, and Nitin.");
+      }
     } catch {
       setMessage("Failed to load astrologers.");
       setAstrologers([]);

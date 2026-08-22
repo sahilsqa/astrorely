@@ -1,5 +1,10 @@
 import { prisma } from "@/lib/db";
 import { astrologerProfiles, serviceCategories } from "@/lib/content";
+import {
+  ensureAstrologersCatalog,
+  fillEmptyCatalogFields,
+  listAstrologersFromDb,
+} from "@/lib/ensure-astrologers";
 import { siteConfig } from "@/lib/site-config";
 
 export type PublicAstrologer = {
@@ -33,10 +38,6 @@ const fallbackSettings = {
   responseTimeHours: siteConfig.responseTimeHours,
   updatedAt: new Date(),
 };
-
-function asBoolean(value: unknown) {
-  return value === true || value === 1 || value === "1";
-}
 
 function fallbackAstrologers(options?: { tarotOnly?: boolean }): PublicAstrologer[] {
   return astrologerProfiles
@@ -151,74 +152,15 @@ export const astrologerPublicSelect = {
   active: true,
 } as const;
 
-function normalizeAstrologer(row: {
-  id: string;
-  slug: string;
-  nameEn: string;
-  nameHi: string;
-  titleEn: string;
-  titleHi: string;
-  photo: string;
-  calendlyUrl: string;
-  hoursEn?: string | null;
-  hoursHi?: string | null;
-  bioEn?: string | null;
-  bioHi?: string | null;
-  isTarot: unknown;
-  sortOrder: unknown;
-  active: unknown;
-}): PublicAstrologer {
-  return {
-    id: String(row.id),
-    slug: String(row.slug),
-    nameEn: String(row.nameEn),
-    nameHi: String(row.nameHi),
-    titleEn: String(row.titleEn),
-    titleHi: String(row.titleHi),
-    photo: String(row.photo),
-    calendlyUrl: String(row.calendlyUrl),
-    hoursEn: String(row.hoursEn ?? ""),
-    hoursHi: String(row.hoursHi ?? ""),
-    bioEn: String(row.bioEn ?? ""),
-    bioHi: String(row.bioHi ?? ""),
-    isTarot: asBoolean(row.isTarot),
-    sortOrder: Number(row.sortOrder) || 0,
-    active: asBoolean(row.active),
-  };
-}
-
-type AstrologerSqlRow = {
-  id: string;
-  slug: string;
-  nameEn: string;
-  nameHi: string;
-  titleEn: string;
-  titleHi: string;
-  photo: string;
-  calendlyUrl: string;
-  hoursEn: string | null;
-  hoursHi: string | null;
-  bioEn: string | null;
-  bioHi: string | null;
-  isTarot: unknown;
-  sortOrder: unknown;
-  active: unknown;
-};
-
 export async function listAllAstrologers(): Promise<PublicAstrologer[]> {
-  const rows = await prisma.$queryRaw<AstrologerSqlRow[]>`
-    SELECT id, slug, nameEn, nameHi, titleEn, titleHi, photo, calendlyUrl,
-           hoursEn, hoursHi, bioEn, bioHi, isTarot, sortOrder, active
-    FROM Astrologer
-    ORDER BY sortOrder ASC
-  `;
-  return rows.map(normalizeAstrologer);
+  return fillEmptyCatalogFields(await listAstrologersFromDb());
 }
 
 export async function getAstrologers(options?: { tarotOnly?: boolean }) {
   try {
-    const people = (await listAllAstrologers()).filter((person) => person.active);
-    return options?.tarotOnly ? people.filter((person) => person.isTarot) : people;
+    const people = (await ensureAstrologersCatalog()).filter((person) => person.active);
+    const filled = fillEmptyCatalogFields(people);
+    return options?.tarotOnly ? filled.filter((person) => person.isTarot) : filled;
   } catch (error) {
     console.error("Astrologer query failed, using catalog fallback:", error);
     return fallbackAstrologers(options);

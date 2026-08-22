@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
-import { listAllAstrologers } from "@/lib/config";
+import { ensureAstrologersCatalog } from "@/lib/ensure-astrologers";
 import { saveAstrologerPhoto } from "@/lib/astrologer-photos";
 
 const MAX_BYTES = 6 * 1024 * 1024;
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Use a JPG, PNG, or WebP image" }, { status: 400 });
   }
 
-  const existing = (await listAllAstrologers()).find((person) => person.slug === slug);
+  const existing = (await ensureAstrologersCatalog()).find((person) => person.slug === slug);
   if (!existing) {
     return NextResponse.json({ error: "Astrologer not found" }, { status: 404 });
   }

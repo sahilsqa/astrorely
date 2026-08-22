@@ -1,7 +1,14 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { astrologerPublicSelect, listAllAstrologers } from "@/lib/config";
+import { astrologerPublicSelect } from "@/lib/config";
+import { ensureAstrologersCatalog, fillEmptyCatalogFields } from "@/lib/ensure-astrologers";
+
+function jsonSafe<T>(value: T): T {
+  return JSON.parse(
+    JSON.stringify(value, (_key, item) => (typeof item === "bigint" ? Number(item) : item))
+  ) as T;
+}
 
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
@@ -9,10 +16,11 @@ export async function GET() {
   }
 
   try {
-    return NextResponse.json(await listAllAstrologers());
+    const astrologers = fillEmptyCatalogFields(await ensureAstrologersCatalog());
+    return NextResponse.json(jsonSafe(astrologers));
   } catch (error) {
     console.error("Admin astrologer list failed:", error);
-    return NextResponse.json([]);
+    return NextResponse.json({ error: "Failed to load astrologers" }, { status: 500 });
   }
 }
 

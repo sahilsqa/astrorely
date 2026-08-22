@@ -1,23 +1,8 @@
 import { prisma } from "@/lib/db";
-
-export async function ensureAstrologerPhotoColumns() {
-  try {
-    await prisma.$executeRawUnsafe(
-      `ALTER TABLE "Astrologer" ADD COLUMN "photoMime" TEXT NOT NULL DEFAULT 'image/jpeg'`
-    );
-  } catch {
-    // Column already exists.
-  }
-
-  try {
-    await prisma.$executeRawUnsafe(`ALTER TABLE "Astrologer" ADD COLUMN "photoData" BLOB`);
-  } catch {
-    // Column already exists.
-  }
-}
+import { ensureAstrologerColumns } from "@/lib/ensure-astrologers";
 
 export async function saveAstrologerPhoto(slug: string, mime: string, data: Uint8Array, photoUrl: string) {
-  await ensureAstrologerPhotoColumns();
+  await ensureAstrologerColumns();
   await prisma.$executeRaw`
     UPDATE "Astrologer"
     SET photo = ${photoUrl},
