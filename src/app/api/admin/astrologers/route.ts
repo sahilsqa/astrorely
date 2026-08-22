@@ -8,12 +8,16 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const astrologers = await prisma.astrologer.findMany({
-    orderBy: { sortOrder: "asc" },
-    select: astrologerPublicSelect,
-  });
-
-  return NextResponse.json(astrologers);
+  try {
+    const astrologers = await prisma.astrologer.findMany({
+      orderBy: { sortOrder: "asc" },
+      select: astrologerPublicSelect,
+    });
+    return NextResponse.json(astrologers);
+  } catch (error) {
+    console.error("Admin astrologer list failed:", error);
+    return NextResponse.json({ error: "Failed to load astrologers" }, { status: 500 });
+  }
 }
 
 export async function POST(request: Request) {

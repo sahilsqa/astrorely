@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { astrologerPublicSelect } from "@/lib/config";
 import { prisma } from "@/lib/db";
 
 const MAX_BYTES = 6 * 1024 * 1024;
@@ -37,15 +38,23 @@ export async function POST(request: Request) {
   const photoData = Buffer.from(await file.arrayBuffer());
   const photo = `/api/media/${slug}?v=${Date.now()}`;
 
-  const astrologer = await prisma.astrologer.update({
-    where: { slug },
-    data: {
-      photo,
-      photoMime: mime === "image/jpg" ? "image/jpeg" : mime,
-      photoData,
-    },
-    select: astrologerPublicSelect,
-  });
+  try {
+    const astrologer = await prisma.astrologer.update({
+      where: { slug },
+      data: {
+        photo,
+        photoMime: mime === "image/jpg" ? "image/jpeg" : mime,
+        photoData,
+      },
+      select: astrologerPublicSelect,
+    });
 
-  return NextResponse.json({ ok: true, astrologer, url: photo });
+    return NextResponse.json({ ok: true, astrologer, url: photo });
+  } catch (error) {
+    console.error("Astrologer photo upload failed:", error);
+    return NextResponse.json(
+      { error: "Could not save photo. Compress the image under 4 MB and try again." },
+      { status: 500 }
+    );
+  }
 }
