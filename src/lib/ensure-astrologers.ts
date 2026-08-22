@@ -41,7 +41,7 @@ export async function ensureAstrologerColumns() {
 }
 
 function asBoolean(value: unknown) {
-  return value === true || value === 1 || value === "1" || value === 1n || Number(value) === 1;
+  return value === true || value === "1" || Number(value) === 1;
 }
 
 function normalizeAstrologer(row: Record<string, unknown>): CatalogAstrologer {
