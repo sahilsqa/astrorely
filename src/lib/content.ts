@@ -56,6 +56,15 @@ export const serviceCategories: ServiceCategoryData[] = [
         priceInr: 799,
       },
       {
+        slug: "love-relationship-consultation",
+        nameEn: "Love & Relationship Consultation",
+        nameHi: "प्रेम और संबंध परामर्श",
+        descEn: "Planetary compatibility, emotional tuning, and relationship guidance.",
+        descHi: "प्रेम संबंधों, भावनात्मक तालमेल और अनुकूलता के लिए ग्रह अंतर्दृष्टि और परामर्श।",
+        priceInr: 501,
+        practitioners: "Nishu",
+      },
+      {
         slug: "child-profile-conception-consultation",
         nameEn: "Child Profile & Conception Consultation",
         nameHi: "संतान प्रोफ़ाइल और गर्भधारण परामर्श",
