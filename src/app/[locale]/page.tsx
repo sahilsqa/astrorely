@@ -42,13 +42,13 @@ export default async function HomePage({
 
   return (
     <>
-      <section className="relative overflow-hidden px-4 pb-8 pt-8 sm:px-6 sm:pb-12 sm:pt-12">
+      <section className="relative overflow-hidden px-4 pb-8 pt-6 sm:px-6 sm:pb-12 sm:pt-12">
         <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <p className="text-eyebrow mb-3">
+          <div className="text-center lg:text-left">
+            <p className="text-eyebrow mb-2 sm:mb-3">
               {isHi ? "वैदिक ज्योतिष · Jyotish Shastra" : "Vedic Astrology · Jyotish Shastra"}
             </p>
-            <h1 className="font-display text-4xl font-semibold leading-tight text-cream sm:text-5xl lg:text-6xl">
+            <h1 className="font-display text-3xl font-semibold leading-tight text-cream sm:text-5xl lg:text-6xl">
               {isHi ? (
                 <>
                   ज्योतिष जिस पर
@@ -63,12 +63,12 @@ export default async function HomePage({
                 </>
               )}
             </h1>
-            <p className="mt-4 max-w-lg text-base sm:text-lg leading-relaxed text-cream-muted">
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-cream-muted sm:mx-0 sm:mt-4 sm:text-lg">
               {isHi
                 ? "नवीन, नीशू और नितिन के साथ कुंडली, विवाह, करियर और टैरो पर स्पष्ट मार्गदर्शन।"
                 : "Clear guidance on kundli, marriage, career, and tarot — with Naveen, Nishu, and Nitin."}
             </p>
-            <div className="mt-6 flex flex-wrap gap-3 sm:gap-4">
+            <div className="mt-5 flex flex-wrap justify-center gap-2.5 sm:mt-6 sm:justify-start sm:gap-4">
               <Button href={localePath(locale, "/services")}>
                 {isHi ? "सेवाएँ देखें" : "Explore services"}
               </Button>
@@ -79,16 +79,16 @@ export default async function HomePage({
             </div>
           </div>
 
-          <div className="relative flex items-center justify-center py-2">
-            <ZodiacWheel className="absolute h-[340px] w-[340px] sm:h-[420px] sm:w-[420px] lg:h-[450px] lg:w-[450px] opacity-80" />
-            <div className="glass-panel relative z-10 w-full max-w-sm rounded-2xl p-6 sm:p-7 text-center shadow-2xl shadow-gold-500/10 transition-transform duration-300 hover:scale-[1.01]">
-              <p className="font-display text-2xl font-semibold text-cream">
+          <div className="relative flex items-center justify-center py-4 sm:py-2">
+            <ZodiacWheel className="absolute h-[320px] w-[320px] sm:h-[420px] sm:w-[420px] lg:h-[450px] lg:w-[450px] opacity-80" />
+            <div className="glass-panel relative z-10 w-full max-w-[310px] rounded-2xl p-5 sm:max-w-sm sm:p-7 text-center shadow-2xl shadow-gold-500/10 transition-transform duration-300 hover:scale-[1.01]">
+              <p className="font-display text-xl font-semibold text-cream sm:text-2xl">
                 {isHi ? "एस्ट्रो नवीन, नीशू और नितिन" : "Astro Naveen, Nishu & Nitin"}
               </p>
-              <p className="mt-1 text-sm text-cream-muted">
+              <p className="mt-1 text-xs text-cream-muted sm:text-sm">
                 {isHi ? "AstroRely के मुख्य ज्योतिषी" : "Lead astrologers at AstroRely"}
               </p>
-              <div className="mt-5 flex items-end justify-center">
+              <div className="mt-4 flex items-end justify-center sm:mt-5">
                 {["nishu", "naveen", "nitin"].map((slug) => {
                   const person = astrologers.find((entry) => entry.slug === slug);
                   if (!person) return null;
@@ -99,8 +99,8 @@ export default async function HomePage({
                       href={localePath(locale, `/astrologers/${person.slug}`)}
                       className={`relative overflow-hidden rounded-full border-2 border-gold-500/40 bg-cosmic-800 transition-all duration-200 hover:border-gold-400 hover:scale-105 ${
                         isLead
-                          ? "z-10 h-24 w-24 -mx-1 sm:h-28 sm:w-28 shadow-lg"
-                          : "h-16 w-16 sm:h-20 sm:w-20"
+                          ? "z-10 h-20 w-20 -mx-1 sm:h-28 sm:w-28 shadow-lg"
+                          : "h-14 w-14 sm:h-20 sm:w-20"
                       }`}
                       title={isHi ? person.nameHi : person.nameEn}
                     >
@@ -115,7 +115,7 @@ export default async function HomePage({
                   );
                 })}
               </div>
-              <p className="mt-4 text-sm text-cream-muted">
+              <p className="mt-3 text-xs text-cream-muted sm:mt-4 sm:text-sm">
                 {isHi ? siteConfig.languagesHi.join(" · ") : siteConfig.languages.join(" · ")}
               </p>
             </div>
