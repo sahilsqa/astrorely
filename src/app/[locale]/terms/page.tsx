@@ -82,8 +82,7 @@ export default async function TermsPage({
           {isHi ? "नियम और शर्तें" : "Terms of Service"}
         </h1>
         <p className="mt-4 text-sm text-cream-muted">
-          {isHi ? "अंतिम अपडेट:" : "Last updated:"}{" "}
-          {new Date().toLocaleDateString(isHi ? "hi-IN" : "en-IN")}
+          {isHi ? "अंतिम अपडेट: अगस्त 2026" : "Last updated: August 2026"}
         </p>
         <div className="mt-10 space-y-8">
           {sections.map((s) => (

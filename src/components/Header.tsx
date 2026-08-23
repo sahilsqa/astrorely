@@ -13,7 +13,7 @@ interface HeaderProps {
 }
 
 export function Header({ locale }: HeaderProps) {
-  const pathname = usePathname();
+  const pathname = usePathname() || "";
   const labels = navLabels[locale];
 
   const links = [

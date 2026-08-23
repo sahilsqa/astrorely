@@ -93,8 +93,8 @@ export function Footer({ locale }: FooterProps) {
           <span>✦</span>
         </div>
 
-        <p className="mt-6 text-center text-xs text-cream-muted/70">
-          © {new Date().getFullYear()} {siteConfig.name}.{" "}
+        <p className="mt-6 text-center text-xs text-cream-muted/70" suppressHydrationWarning>
+          © 2026 {siteConfig.name}.{" "}
           {isHi
             ? "ज्योतिष मार्गदर्शन है, चिकित्सा या कानूनी सलाह नहीं।"
             : "Astrology is guidance, not medical or legal advice."}

@@ -139,35 +139,74 @@ export default async function AstrologerProfilePage({
         </div>
 
         <section className="mt-16">
-          <h2 className="font-display text-3xl font-semibold text-cream">
-            {isHi ? "कौन-सी सेवाएँ" : "Services offered"}
-          </h2>
-          <p className="mt-2 text-cream-muted">
-            {isHi
-              ? "इस ज्योतिषी से ये सेवाएँ बुक की जा सकती हैं।"
-              : "These are the consultations you can book with this astrologer."}
-          </p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {offered.map((service) => (
-              <Link
-                key={service.slug}
-                href={`${localePath(locale, "/services")}#${service.categoryId}`}
-                className="glass-panel rounded-xl p-5 transition-colors hover:border-gold-500/40"
-              >
-                <p className="text-xs uppercase tracking-wide text-gold-400">
-                  {isHi ? service.categoryTitleHi : service.categoryTitleEn}
-                </p>
-                <h3 className="mt-2 font-display text-lg font-medium text-cream">
-                  {isHi ? service.nameHi : service.nameEn}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-cream-muted">
-                  {isHi ? service.descHi : service.descEn}
-                </p>
-                <p className="mt-3 font-display text-lg text-gold-400">
-                  {formatInr(service.priceInr)}
-                </p>
-              </Link>
-            ))}
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="font-display text-3xl font-semibold text-cream">
+                {isHi ? "प्रदान की जाने वाली सेवाएँ" : "Services offered"}
+              </h2>
+              <p className="mt-2 text-cream-muted">
+                {isHi
+                  ? `${astrologer.nameHi} के साथ अपनी पसंद की सेवा चुनें और सीधे स्लॉट बुक करें:`
+                  : `Choose a consultation and book an individual slot directly with ${astrologer.nameEn}:`}
+              </p>
+            </div>
+            <Link
+              href={localePath(locale, "/services")}
+              className="text-sm text-gold-400 hover:underline"
+            >
+              {isHi ? "सभी सेवाएँ देखें →" : "View full catalog →"}
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            {offered.map((service) => {
+              const waText = encodeURIComponent(
+                isHi
+                  ? `नमस्ते, मैं ${astrologer.nameHi} के साथ "${service.nameHi}" सेवा बुक करना चाहता/चाहती हूँ।`
+                  : `Hi, I'd like to book "${service.nameEn}" with ${astrologer.nameEn} on Astrorely.`
+              );
+              const waUrl = `https://wa.me/${settings.whatsapp}?text=${waText}`;
+
+              return (
+                <div
+                  key={service.slug}
+                  className="glass-panel flex flex-col justify-between rounded-2xl p-6 transition-all hover:border-gold-500/40"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs uppercase tracking-wide text-gold-400">
+                        {isHi ? service.categoryTitleHi : service.categoryTitleEn}
+                      </p>
+                      <p className="font-display text-xl font-semibold text-gold-400">
+                        {formatInr(service.priceInr)}
+                      </p>
+                    </div>
+                    <h3 className="mt-2 font-display text-xl font-medium text-cream">
+                      {isHi ? service.nameHi : service.nameEn}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-cream-muted">
+                      {isHi ? service.descHi : service.descEn}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-gold-500/10 pt-4">
+                    <CalendlyButton
+                      url={astrologer.calendlyUrl || settings.defaultCalendlyUrl}
+                      label={isHi ? "स्लॉट बुक करें" : "Book Slot"}
+                      className="flex-1"
+                    />
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-gold-500/30 px-3 py-2 text-xs font-medium text-cream-muted transition-colors hover:border-gold-400 hover:text-gold-400"
+                    >
+                      WhatsApp
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
 

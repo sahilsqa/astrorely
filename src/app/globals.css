@@ -138,15 +138,24 @@ h4 {
   }
 }
 
+@keyframes orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
 @keyframes pulse-glow {
   0%,
   100% {
-    opacity: 0.6;
-    filter: blur(40px);
+    opacity: 0.5;
+    filter: blur(36px);
   }
   50% {
-    opacity: 0.9;
-    filter: blur(50px);
+    opacity: 0.85;
+    filter: blur(48px);
   }
 }
 
@@ -160,11 +169,15 @@ h4 {
 }
 
 .animate-orbit-slow {
-  animation: orbit 120s linear infinite;
+  animation: orbit 75s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-reverse 100s linear infinite;
 }
 
 .animate-pulse-glow {
-  animation: pulse-glow 6s ease-in-out infinite;
+  animation: pulse-glow 5s ease-in-out infinite;
 }
 
 .glass-panel {

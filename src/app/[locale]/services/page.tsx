@@ -51,11 +51,19 @@ export default async function ServicesPage({
   );
 
   const catalogAstrologers = astrologers
-    .filter((person) => isLeadAstrologer(person.slug))
+    .filter((person) => person.active !== false)
     .map((person) => ({
       slug: person.slug,
       nameEn: person.nameEn,
       nameHi: person.nameHi,
+      titleEn: person.titleEn,
+      titleHi: person.titleHi,
+      photo: person.photo,
+      calendlyUrl: person.calendlyUrl || settings.defaultCalendlyUrl,
+      hoursEn: person.hoursEn,
+      hoursHi: person.hoursHi,
+      bioEn: person.bioEn,
+      bioHi: person.bioHi,
     }));
 
   return (
@@ -69,8 +77,8 @@ export default async function ServicesPage({
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-cream-muted">
           {isHi
-            ? "ज्योतिषी के अनुसार फ़िल्टर करें, सेवा चुनें, और कैलेंडर या UPI से आगे बढ़ें।"
-            : "Filter by astrologer, pick a service, then book on the calendar or pay via UPI."}
+            ? "विभिन्न ज्योतिषियों द्वारा दी जाने वाली सभी सेवाएँ देखें और अपनी पसंद के ज्योतिषी के साथ सीधे स्लॉट बुक करें।"
+            : "Explore all services offered by our astrologers and book individual sessions with your preferred practitioner."}
         </p>
 
         <div className="mt-12">
@@ -79,6 +87,7 @@ export default async function ServicesPage({
             categories={categories}
             astrologers={catalogAstrologers}
             calendlyUrl={settings.defaultCalendlyUrl}
+            whatsapp={settings.whatsapp}
           />
         </div>
 
