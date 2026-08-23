@@ -39,7 +39,7 @@ export default async function AboutPage({
         <h1 className="mt-2 font-display text-4xl font-semibold text-cream sm:text-5xl">
           {isHi
             ? "एस्ट्रो नवीन, एस्ट्रो नीशू और एस्ट्रो नितिन से मिलें"
-            : "Meet Astro Naveen, Astro Nishu & Astro Nitin"}
+            : "Meet Astro Naveen, Astro Niishuu & Astro Nitin"}
         </h1>
         <p className="mt-3 text-lg text-gold-400">
           {isHi ? "AstroRely के मुख्य ज्योतिषी" : "Lead astrologers at AstroRely"}

@@ -29,7 +29,7 @@ export const serviceCategories: ServiceCategoryData[] = [
     titleHi: "विवाह और संतान ज्योतिष",
     subtitleEn: "Kundali matchmaking, marriage, and family guidance",
     subtitleHi: "कुंडली मिलान, विवाह और परिवार मार्गदर्शन",
-    practitioners: "Naveen, Nishu, Nitin",
+    practitioners: "Naveen, Niishuu, Nitin",
     items: [
       {
         slug: "kundali-matchmaking-consultation",
@@ -62,7 +62,7 @@ export const serviceCategories: ServiceCategoryData[] = [
         descEn: "Planetary compatibility, emotional tuning, and relationship guidance.",
         descHi: "प्रेम संबंधों, भावनात्मक तालमेल और अनुकूलता के लिए ग्रह अंतर्दृष्टि और परामर्श।",
         priceInr: 501,
-        practitioners: "Nishu",
+        practitioners: "Niishuu",
       },
       {
         slug: "child-profile-conception-consultation",
@@ -81,7 +81,7 @@ export const serviceCategories: ServiceCategoryData[] = [
     titleHi: "करियर और व्यापार ज्योतिष",
     subtitleEn: "Job, business, and finance guidance",
     subtitleHi: "नौकरी, व्यापार और वित्त मार्गदर्शन",
-    practitioners: "Naveen, Nishu, Nitin",
+    practitioners: "Naveen, Niishuu, Nitin",
     items: [
       {
         slug: "career-consultation",
@@ -89,6 +89,14 @@ export const serviceCategories: ServiceCategoryData[] = [
         nameHi: "करियर परामर्श",
         descEn: "10th House analysis for job vs. business selection.",
         descHi: "10वें भाव के विश्लेषण से नौकरी या व्यापार का चुनाव।",
+        priceInr: 501,
+      },
+      {
+        slug: "foreign-settlement-consultation",
+        nameEn: "Foreign Settlement Consultation",
+        nameHi: "विदेश प्रवास एवं सेटलमेंट परामर्श",
+        descEn: "12th, 9th, and 4th house planetary analysis for study abroad, work visa, and PR/settlement.",
+        descHi: "विदेश अध्ययन, जॉब वीज़ा और पीआर/सेटलमेंट के लिए 12वें, 9वें और 4वें भाव का ग्रह विश्लेषण।",
         priceInr: 501,
       },
       {
@@ -161,7 +169,7 @@ export const serviceCategories: ServiceCategoryData[] = [
         descEn: "Private, 1-on-1 wellness and stress-management counselling.",
         descHi: "निजी, एक-से-एक स्वास्थ्य और तनाव प्रबंधन परामर्श।",
         priceInr: 751,
-        practitioners: "Naveen, Nishu",
+        practitioners: "Naveen, Niishuu",
       },
       {
         slug: "emotional-wellness-support",
@@ -170,7 +178,7 @@ export const serviceCategories: ServiceCategoryData[] = [
         descEn: "Emotional guidance for breakups, divorce, or personal grief.",
         descHi: "ब्रेकअप, तलाक या व्यक्तिगत शोक में भावनात्मक मार्गदर्शन।",
         priceInr: 751,
-        practitioners: "Naveen, Nishu",
+        practitioners: "Naveen, Niishuu",
       },
     ],
   },
@@ -181,7 +189,7 @@ export const serviceCategories: ServiceCategoryData[] = [
     titleHi: "AstroRely Certified Gemstone Advisory",
     subtitleEn: "Chart-specific remedies",
     subtitleHi: "कुंडली-विशिष्ट उपाय",
-    practitioners: "Naveen, Nishu, Nitin",
+    practitioners: "Naveen, Niishuu, Nitin",
     items: [
       {
         slug: "chart-specific-gemstone-recommendation",
@@ -200,7 +208,7 @@ export const serviceCategories: ServiceCategoryData[] = [
     titleHi: "टैरो",
     subtitleEn: "Book a tarot reading",
     subtitleHi: "टैरो रीडिंग बुक करें",
-    practitioners: "Naveen, Nishu, Nitin",
+    practitioners: "Naveen, Niishuu, Nitin",
     items: [
       {
         slug: "tarot-reading",
@@ -325,7 +333,7 @@ export const astrologerProfiles = [
   },
   {
     slug: "nishu",
-    nameEn: "Astro Nishu",
+    nameEn: "Astro Niishuu",
     nameHi: "एस्ट्रो नीशू",
     titleEn: "Vedic Astrologer",
     titleHi: "वैदिक ज्योतिषी",
@@ -388,7 +396,7 @@ export function parsePractitioners(value?: string | null): string[] {
 export function practitionerToSlug(name: string): string {
   const normalized = name.replace(/^astro\s+/i, "").trim().toLowerCase();
   if (normalized === "naviin") return "naveen";
-  if (normalized === "niishuu") return "nishu";
+  if (normalized === "niishuu" || normalized === "nishu") return "nishu";
   return normalized;
 }
 

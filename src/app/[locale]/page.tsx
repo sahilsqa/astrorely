@@ -66,7 +66,7 @@ export default async function HomePage({
             <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-cream-muted sm:mx-0 sm:mt-4 sm:text-lg">
               {isHi
                 ? "नवीन, नीशू और नितिन के साथ कुंडली, विवाह, करियर और टैरो पर स्पष्ट मार्गदर्शन।"
-                : "Clear guidance on kundli, marriage, career, and tarot — with Naveen, Nishu, and Nitin."}
+                : "Clear guidance on kundli, marriage, career, and tarot — with Naveen, Niishuu, and Nitin."}
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2.5 sm:mt-6 sm:justify-start sm:gap-4">
               <Button href={localePath(locale, "/services")}>
@@ -79,11 +79,13 @@ export default async function HomePage({
             </div>
           </div>
 
-          <div className="relative flex items-center justify-center py-4 sm:py-2">
-            <ZodiacWheel className="absolute h-[320px] w-[320px] sm:h-[420px] sm:w-[420px] lg:h-[450px] lg:w-[450px] opacity-80" />
-            <div className="glass-panel relative z-10 w-full max-w-[310px] rounded-2xl p-5 sm:max-w-sm sm:p-7 text-center shadow-2xl shadow-gold-500/10 transition-transform duration-300 hover:scale-[1.01]">
+          <div className="relative mx-auto flex w-full max-w-sm items-center justify-center py-6 sm:py-2">
+            <div className="pointer-events-none absolute inset-0 -z-0 flex items-center justify-center">
+              <ZodiacWheel className="h-[340px] w-[340px] sm:h-[420px] sm:w-[420px] lg:h-[460px] lg:w-[460px] opacity-80" />
+            </div>
+            <div className="glass-panel relative z-10 w-full max-w-[310px] rounded-2xl p-5 text-center shadow-2xl shadow-gold-500/10 transition-transform duration-300 hover:scale-[1.01] sm:max-w-sm sm:p-7">
               <p className="font-display text-xl font-semibold text-cream sm:text-2xl">
-                {isHi ? "एस्ट्रो नवीन, नीशू और नितिन" : "Astro Naveen, Nishu & Nitin"}
+                {isHi ? "एस्ट्रो नवीन, नीशू और नितिन" : "Astro Naveen, Niishuu & Nitin"}
               </p>
               <p className="mt-1 text-xs text-cream-muted sm:text-sm">
                 {isHi ? "AstroRely के मुख्य ज्योतिषी" : "Lead astrologers at AstroRely"}

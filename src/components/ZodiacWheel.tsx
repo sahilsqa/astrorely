@@ -64,7 +64,7 @@ const ZODIAC_SIGNS = [
 export function ZodiacWheel({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`pointer-events-none select-none relative flex items-center justify-center ${className}`}
+      className={`pointer-events-none select-none flex items-center justify-center ${className}`}
       aria-hidden
     >
       {/* Ambient Pulsing Glow behind wheel */}
