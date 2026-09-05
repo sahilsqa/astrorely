@@ -31,11 +31,11 @@ export const metadata: Metadata = {
     siteName: "Astrorely",
     locale: "en_IN",
     type: "website",
-    images: [{ url: "/astrorely-logo.jpg", width: 1024, height: 1024, alt: "Astrorely logo" }],
+    images: [{ url: "/logo.png", width: 2078, height: 640, alt: "Astrorely logo" }],
   },
   icons: {
-    icon: "/astrorely-logo.jpg",
-    apple: "/astrorely-logo.jpg",
+    icon: "/om-symbol.png",
+    apple: "/om-symbol.png",
   },
 };
 
@@ -54,7 +54,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('astrorely-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('astrorely-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}})();(function(){try{var o=new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(m[i].attributeName==='bis_skin_checked'||m[i].attributeName==='data-new-gr-c-s-check-loaded'||m[i].attributeName==='data-gr-ext-installed'){m[i].target.removeAttribute(m[i].attributeName);}}});o.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['bis_skin_checked','data-new-gr-c-s-check-loaded','data-gr-ext-installed']});}catch(e){}})();`,
           }}
         />
       </head>

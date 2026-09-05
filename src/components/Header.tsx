@@ -33,23 +33,9 @@ export function Header({ locale }: HeaderProps) {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <Link
           href={localePath(locale)}
-          className="group flex min-w-0 items-center gap-3 transition-opacity hover:opacity-90"
+          className="group flex min-w-0 items-center transition-opacity hover:opacity-90"
         >
-          <Logo
-            size={72}
-            priority
-            className="h-14 w-14 shrink-0 sm:h-[72px] sm:w-[72px]"
-          />
-          <div className="min-w-0">
-            <span className="font-body text-xl font-bold leading-none tracking-wide text-cream transition-colors group-hover:text-gold-400 sm:text-2xl">
-              {siteConfig.name}
-            </span>
-            <span
-              className={`mt-1 block text-[10px] tracking-wide text-cream-muted sm:text-xs${locale === "en" ? " lowercase" : ""}`}
-            >
-              {locale === "hi" ? siteConfig.taglineHi : siteConfig.tagline}
-            </span>
-          </div>
+          <Logo priority className="h-10 w-auto sm:h-12" />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">

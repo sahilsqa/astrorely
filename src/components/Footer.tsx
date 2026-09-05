@@ -16,12 +16,7 @@ export function Footer({ locale }: FooterProps) {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
-            <div className="flex items-center gap-3">
-              <Logo size={64} className="h-16 w-16 shrink-0" />
-              <span className="font-display text-xl font-semibold text-cream">
-                {siteConfig.name}
-              </span>
-            </div>
+            <Logo className="h-11 w-auto sm:h-12" />
             <p className="mt-3 text-sm leading-relaxed text-cream-muted">
               {isHi ? siteConfig.taglineHi : siteConfig.tagline}
             </p>

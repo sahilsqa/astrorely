@@ -68,6 +68,22 @@ html[data-theme="dark"] {
   font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
 }
 
+/* Logo theme switching */
+html[data-theme="dark"] .logo-light {
+  display: none !important;
+}
+html[data-theme="dark"] .logo-dark {
+  display: inline-block !important;
+}
+html[data-theme="light"] .logo-dark,
+:root:not([data-theme="dark"]) .logo-dark {
+  display: none !important;
+}
+html[data-theme="light"] .logo-light,
+:root:not([data-theme="dark"]) .logo-light {
+  display: inline-block !important;
+}
+
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
